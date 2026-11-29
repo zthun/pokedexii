@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.5](https://github.com/zthun/pokedexii/compare/v2.1.4...v2.1.5) (2026-11-29)
+
+### Bug Fixes
+
+- remove the throttler ([d8ef890](https://github.com/zthun/pokedexii/commit/d8ef890d0704fc952f78f7a70bbd63ab853ee96b))
+
 ## [2.1.4](https://github.com/zthun/pokedexii/compare/v2.1.3...v2.1.4) (2026-10-01)
 
 **Note:** Version bump only for package @zthun/pokedexii
