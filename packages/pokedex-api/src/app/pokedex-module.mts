@@ -1,7 +1,5 @@
 /* istanbul ignore file -- @preserve */
 import { Inject, Module } from "@nestjs/common";
-import { APP_GUARD } from "@nestjs/core";
-import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 
 import { ZEvolutionsModule } from "../evolution/evolutions-module.mjs";
 import { ZPokemonModule } from "../pokemon/pokemon-module.mjs";
@@ -19,9 +17,7 @@ import { ZTypesModule } from "../type/types-module.mjs";
     ZResourceModule,
     ZTypesModule,
     ZEvolutionsModule,
-    ThrottlerModule.forRoot({ throttlers: [{ ttl: 10, limit: 100 }] }),
   ],
-  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class ZPokedexModule {
   /**
