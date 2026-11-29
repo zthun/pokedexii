@@ -1,33 +1,53 @@
-# Description
+# Pokedexii
 
-Ash and his friends are on a new adventure to catch even more Pokemon! Before
-they set off on this journey they need some tools. As we all know every great
-Pokemon trainer needs a reliable Pokedex to identify Pokemon. It’s a good thing
-they requested Pokedexii! Now their pokedex is in the cloud!
+Pokedexii is a self-hosted Pokédex for looking up Pokémon species, comparing
+varieties and type matchups, and exploring evolution chains. The React web app
+uses a NestJS API that imports PokéAPI data into MongoDB for local queries.
 
-## Running
+## Packages
 
-```sh
-docker run -p 5173:80 zthun/pokedex-web
-# Open http://localhost:5173/ in the browser.
-```
+| Package                                                  | Description                                                   |
+| -------------------------------------------------------- | ------------------------------------------------------------- |
+| [`@zthun/pokedex`](./packages/pokedex/README.md)         | Shared TypeScript models and builders for Pokédex data.       |
+| [`@zthun/pokedex-api`](./packages/pokedex-api/README.md) | HTTP API for species, varieties, types, and evolution chains. |
+| [`@zthun/pokedex-web`](./packages/pokedex-web/README.md) | Browser interface for browsing and searching the Pokédex.     |
 
 ## Local Development
+
+Use Node.js LTS (24.15 or later in the 24.x line, or 26.x), Yarn 4.19.0, and
+Docker with Compose. Clone the repository and run the following commands.
 
 ```sh
 git clone https://github.com/zthun/pokedexii
 cd pokedexii
 yarn install
-yarn workspace @zthun/pokedex-web start
-# Open http://localhost:5173 in the browser.
+yarn workspace @zthun/pokedex build
+docker compose up
 ```
 
-## Road Map
+Open
+[`https://pokedexii.local.zthunworks.com`](https://pokedexii.local.zthunworks.com).
+The [Compose configuration](./docker-compose.yml) runs Vite, the API in watch
+mode, and MongoDB. The [reverse proxy](./.config/bouncerrc.mjs) sends `/api` to
+the API service and the rest to Vite. The API attempts to seed empty MongoDB
+collections from PokéAPI on startup.
 
-- Adding details when a Pokemon is selected
-- Adding search history to recall past searches
-- Adding e2e tests
-- Adding a personal backend for better caching of Pokemon in accordance with the
-  Pokemon API. (Onion)
-- Adding item and machine lists.
-- Adding images for pokemon that do not exist.
+You can also run the [web](./packages/pokedex-web/README.md#local-development)
+and [API](./packages/pokedex-api/README.md#run-from-source) workspaces directly.
+
+## Self-Hosting
+
+The [web image](./packages/pokedex-web/README.md#run-in-docker) serves static
+files and the [API image](./packages/pokedex-api/README.md#run-in-docker)
+connects to MongoDB. Put both behind one public origin, forwarding `/api` to the
+API and all other paths to the web server.
+
+## Checks
+
+`yarn check` runs TypeScript, `yarn lint` runs ESLint, `yarn test` runs Vitest
+with coverage, and `yarn build` builds all three workspaces. `yarn make` cleans
+generated output and runs all four steps.
+
+## License
+
+Pokedexii is licensed under the [MIT License](./LICENSE).
