@@ -13,22 +13,48 @@ import {
 import type { IPokeApiResource, IPokeApiResourcePage } from "./resource.mjs";
 import { PokeApiUrl } from "./resource.mjs";
 
+/** Nest injection token for the service that imports PokeAPI data. */
 export const ZResourceSeedServiceToken = Symbol();
 
+/** Imports resource documents into the local database. */
 export interface IZResourceSeedService {
+  /**
+   * Populates an empty collection.
+   *
+   * @param collection -
+   *        The collection name and corresponding PokeAPI endpoint.
+   */
   populate(collection: string): Promise<void>;
+  /** Attempts to populate every configured collection. */
   seed(): Promise<void>;
 }
 
+/** Downloads PokeAPI resources in batches and stores them in MongoDB. */
 @Injectable()
 export class ZResourceSeedService implements IZResourceSeedService {
   private readonly _logger = new Logger(ZResourceSeedService.name);
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _dal -
+   *        The database that stores the upstream documents.
+   * @param _http -
+   *        The HTTP client used for PokeAPI requests.
+   */
   public constructor(
     @Inject(ZDatabaseToken) private _dal: IZDatabaseDocument,
     @Inject(ZHttpServiceToken) private _http: IZHttpService,
   ) {}
 
+  /**
+   * Builds the PokeAPI URL used to list a collection’s resource links.
+   *
+   * @param collection -
+   *        The PokeAPI collection name.
+   * @returns
+   *        The collection URL with a limit of 10,000 links.
+   */
   public static pageEndpoint(collection: string) {
     return new ZUrlBuilder()
       .parse(PokeApiUrl)
@@ -99,6 +125,18 @@ export class ZResourceSeedService implements IZResourceSeedService {
     });
   }
 
+  /**
+   * Imports a collection if it is empty and logs any import failure.
+   *
+   * @param collection -
+   *        The collection name and corresponding PokeAPI endpoint.
+   * @param size -
+   *        The maximum number of resources fetched per batch. Defaults to 200.
+   * @param milliseconds -
+   *        The pause between batches and the base retry delay. Defaults to 1,000.
+   * @param retries -
+   *        The maximum number of attempts per HTTP request. Defaults to five.
+   */
   public async populate(
     collection: string,
     size = 200,
@@ -138,6 +176,12 @@ export class ZResourceSeedService implements IZResourceSeedService {
     }
   }
 
+  /**
+   * Visits each collection in order and populates empty collections.
+   *
+   * @param milliseconds -
+   *        The batch delay and base retry delay in milliseconds. Defaults to 1,000.
+   */
   public async seed(milliseconds = 1000): Promise<void> {
     const values = Object.values(ZPokedexCollection);
     this._logger.log("Seeding Pokedex Database");

@@ -36,12 +36,17 @@ import {
   createWaterTypeFashion,
 } from "./pokemon-theme-types.mjs";
 
+/** Pokedex styles for stats, types, and evolution. */
 export interface IZPokemonTheme {
+  /** Chart styles by stat. */
   stats: IZPokemonThemeStats;
+  /** Badge styles by Pokémon type. */
   types: IZPokemonThemeTypes;
+  /** The style used for evolution UI. */
   evolution: IZFashion;
 }
 
+/** Creates the default Pokedex styles for stats, type badges, and evolution. */
 export function createPokemonTheme(): IZPokemonTheme {
   return {
     stats: {
@@ -79,6 +84,8 @@ export function createPokemonTheme(): IZPokemonTheme {
   };
 }
 
+/** React context for the Pokedex-specific styles. */
 export const ZPokemonThemeContext = createContext(createPokemonTheme());
 
+/** Returns the Pokedex styles from React context. */
 export const usePokemonTheme = () => use(ZPokemonThemeContext);

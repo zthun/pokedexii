@@ -14,6 +14,7 @@ import { ZEvolutionsController } from "./evolutions-controller.mjs";
 import { ZEvolutionsGetService } from "./evolutions-get-service.mjs";
 import { ZEvolutionsListService } from "./evolutions-list-service.mjs";
 
+/** Registers the HTTP routes and data providers for evolution chains. */
 @Module({
   imports: [ZPokedexDatabaseModule],
   controllers: [ZEvolutionsController],

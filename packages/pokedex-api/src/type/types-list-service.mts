@@ -20,8 +20,22 @@ import type { IZResourceListService } from "../resource/resource-service.mjs";
 import { ZConvertToken, ZSearchToken } from "../resource/resource-tokens.mjs";
 import type { IPokeApiType } from "./type.mjs";
 
+/**
+ * Reads pages of types from MongoDB. Excludes Unknown, Shadow, and Stellar from the
+ * listing.
+ */
 @Injectable()
 export class ZTypesListService implements IZResourceListService<IZType> {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _dal -
+   *        The document database to query.
+   * @param _converter -
+   *        The converter for upstream documents.
+   * @param _search -
+   *        The converter for search terms.
+   */
   public constructor(
     @Inject(ZDatabaseToken) private readonly _dal: IZDatabaseDocument,
     @Inject(ZConvertToken)
@@ -33,6 +47,14 @@ export class ZTypesListService implements IZResourceListService<IZType> {
     >,
   ) {}
 
+  /**
+   * Reads the requested page of types.
+   *
+   * @param request -
+   *        The pagination, sorting, and search options.
+   * @returns
+   *        The converted records and the total match count.
+   */
   public async list(request: IZDataRequest): Promise<IZPage<IZType>> {
     const truthy = new ZFilterUnaryBuilder()
       .subject("name")

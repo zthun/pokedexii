@@ -17,14 +17,33 @@ import type { IZResourceGetService } from "../resource/resource-service.mjs";
 import { ZConvertToken } from "../resource/resource-tokens.mjs";
 import type { IPokeApiSpecies } from "./species.mjs";
 
+/** Finds a species in MongoDB and converts the result for the API. */
 @Injectable()
 export class ZSpeciesGetService implements IZResourceGetService<IZSpecies> {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _dal -
+   *        The document database to query.
+   * @param _converter -
+   *        The converter for upstream documents.
+   */
   public constructor(
     @Inject(ZDatabaseToken) private _dal: IZDatabaseDocument,
     @Inject(ZConvertToken)
     private _converter: IZConverter<IPokeApiSpecies[], IZSpecies[]>,
   ) {}
 
+  /**
+   * Finds a species in its collection.
+   *
+   * @param identification -
+   *        The numeric ID or exact resource name.
+   * @returns
+   *        The matching API record.
+   * @throws
+   *        The promise rejects with NotFoundException if the resource is missing.
+   */
   public async get(identification: string | number): Promise<IZSpecies> {
     const nameFilter = new ZFilterBinaryBuilder()
       .subject("name")

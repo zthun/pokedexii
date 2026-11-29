@@ -1,5 +1,8 @@
 import type { IZResource } from "../resource/resource.mjs";
 
+/**
+ * Type names used for Pokémon, damage relations, and evolution requirements.
+ */
 export enum ZType {
   Bug = "bug",
   Dark = "dark",
@@ -24,19 +27,51 @@ export enum ZType {
   Stellar = "stellar",
 }
 
+/**
+ * A Pokémon type and its offensive and defensive damage relations.
+ */
 export interface IZType extends IZResource<ZType> {
+  /**
+   * Attacking types that deal double damage to this type.
+   */
   doubleDamageFrom: ZType[];
+  /**
+   * Defending types that take double damage from this type.
+   */
   doubleDamageTo: ZType[];
+  /**
+   * Attacking types that deal half damage to this type.
+   */
   halfDamageFrom: ZType[];
+  /**
+   * Defending types that take half damage from this type.
+   */
   halfDamageTo: ZType[];
+  /**
+   * Attacking types that deal zero damage to this type.
+   */
   noDamageFrom: ZType[];
+  /**
+   * Defending types that take zero damage from this type.
+   */
   noDamageTo: ZType[];
+  /**
+   * The URL path for the type icon.
+   */
   artwork: string;
 }
 
+/**
+ * Builds a type record with damage relations and an icon path.
+ */
 export class ZTypeBuilder {
   private _type: IZType;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * Starts with the unknown type and empty damage relation lists.
+   */
   public constructor() {
     this._type = {
       id: 0,
@@ -51,47 +86,117 @@ export class ZTypeBuilder {
     };
   }
 
+  /**
+   * Sets the type ID.
+   *
+   * @param id -
+   *        The numeric type ID.
+   * @returns
+   *        This builder.
+   */
   public id(id: number) {
     this._type.id = id;
     return this;
   }
 
+  /**
+   * Sets the type name and updates the icon path.
+   *
+   * @param type -
+   *        The type name used in the icon filename.
+   * @returns
+   *        This builder.
+   */
   public name(type: ZType) {
     this._type.name = type;
     this._type.artwork = `/svg/${type}.svg`;
     return this;
   }
 
+  /**
+   * Replaces the incoming double-damage damage relation list.
+   *
+   * @param type -
+   *        Attacking types that deal double damage to this type.
+   * @returns
+   *        This builder.
+   */
   public doubleDamageFrom(type: ZType[]) {
     this._type.doubleDamageFrom = type;
     return this;
   }
 
+  /**
+   * Replaces the outgoing double-damage damage relation list.
+   *
+   * @param type -
+   *        Defending types that take double damage from this type.
+   * @returns
+   *        This builder.
+   */
   public doubleDamageTo(type: ZType[]) {
     this._type.doubleDamageTo = type;
     return this;
   }
 
+  /**
+   * Replaces the incoming half-damage damage relation list.
+   *
+   * @param type -
+   *        Attacking types that deal half damage to this type.
+   * @returns
+   *        This builder.
+   */
   public halfDamageFrom(type: ZType[]) {
     this._type.halfDamageFrom = type;
     return this;
   }
 
+  /**
+   * Replaces the outgoing half-damage damage relation list.
+   *
+   * @param type -
+   *        Defending types that take half damage from this type.
+   * @returns
+   *        This builder.
+   */
   public halfDamageTo(type: ZType[]) {
     this._type.halfDamageTo = type;
     return this;
   }
 
+  /**
+   * Replaces the incoming zero-damage damage relation list.
+   *
+   * @param type -
+   *        Attacking types that deal zero damage to this type.
+   * @returns
+   *        This builder.
+   */
   public noDamageFrom(type: ZType[]) {
     this._type.noDamageFrom = type;
     return this;
   }
 
+  /**
+   * Replaces the outgoing zero-damage damage relation list.
+   *
+   * @param type -
+   *        Defending types that take zero damage from this type.
+   * @returns
+   *        This builder.
+   */
   public noDamageTo(type: ZType[]) {
     this._type.noDamageTo = type;
     return this;
   }
 
+  /**
+   * Applies the built-in Electric type data.
+   *
+   * @returns
+   *        This builder.
+   */
   public electric() {
     return this.id(13)
       .name(ZType.Electric)
@@ -102,6 +207,12 @@ export class ZTypeBuilder {
       .noDamageTo([ZType.Ground]);
   }
 
+  /**
+   * Applies the built-in Rock type data.
+   *
+   * @returns
+   *        This builder.
+   */
   public rock() {
     return this.id(6)
       .name(ZType.Rock)
@@ -117,6 +228,12 @@ export class ZTypeBuilder {
       .halfDamageTo([ZType.Fighting, ZType.Ground, ZType.Steel]);
   }
 
+  /**
+   * Applies the built-in Water type data.
+   *
+   * @returns
+   *        This builder.
+   */
   public water() {
     return this.id(11)
       .name(ZType.Water)
@@ -126,6 +243,12 @@ export class ZTypeBuilder {
       .halfDamageTo([ZType.Water, ZType.Grass, ZType.Dragon]);
   }
 
+  /**
+   * Applies the built-in Ground type data.
+   *
+   * @returns
+   *        This builder.
+   */
   public ground() {
     return this.id(5)
       .name(ZType.Ground)
@@ -143,6 +266,12 @@ export class ZTypeBuilder {
       .noDamageTo([ZType.Flying]);
   }
 
+  /**
+   * Applies the built-in Fire type data.
+   *
+   * @returns
+   *        This builder.
+   */
   public fire() {
     return this.id(10)
       .name(ZType.Fire)
@@ -159,6 +288,12 @@ export class ZTypeBuilder {
       .halfDamageTo([ZType.Rock, ZType.Fire, ZType.Water, ZType.Dragon]);
   }
 
+  /**
+   * Applies the built-in Flying type data.
+   *
+   * @returns
+   *        This builder.
+   */
   public flying() {
     return this.id(3)
       .name(ZType.Flying)
@@ -169,6 +304,12 @@ export class ZTypeBuilder {
       .noDamageFrom([ZType.Ground]);
   }
 
+  /**
+   * Builds a type record.
+   *
+   * @returns
+   *        A deep copy of the current type record.
+   */
   public build(): IZType {
     return structuredClone(this._type);
   }

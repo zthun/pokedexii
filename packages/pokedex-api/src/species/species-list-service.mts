@@ -14,8 +14,22 @@ import type { IZResourceListService } from "../resource/resource-service.mjs";
 import { ZConvertToken, ZSearchToken } from "../resource/resource-tokens.mjs";
 import type { IPokeApiSpecies } from "./species.mjs";
 
+/**
+ * Reads pages of species from MongoDB. Joins varieties so the API can expose default
+ * artwork and types.
+ */
 @Injectable()
 export class ZSpeciesListService implements IZResourceListService<IZSpecies> {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _dal -
+   *        The document database to query.
+   * @param _converter -
+   *        The converter for upstream documents.
+   * @param _search -
+   *        The converter for search terms.
+   */
   public constructor(
     @Inject(ZDatabaseToken) private _dal: IZDatabaseDocument,
     @Inject(ZConvertToken)
@@ -24,6 +38,14 @@ export class ZSpeciesListService implements IZResourceListService<IZSpecies> {
     private _search: IZConverter<string | undefined, IZFilter | undefined>,
   ) {}
 
+  /**
+   * Reads the requested page of species.
+   *
+   * @param request -
+   *        The pagination, sorting, and search options.
+   * @returns
+   *        The converted records and the total match count.
+   */
   public async list(request: IZDataRequest): Promise<IZPage<IZSpecies>> {
     const search = await this._search.convert(request.search);
     const req = new ZDataRequestBuilder().copy(request).filter(search).build();

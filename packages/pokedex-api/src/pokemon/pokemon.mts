@@ -67,33 +67,62 @@ interface IPokeApiPokemonTypes {
   type: IPokeApiResource;
 }
 
+/** Pokémon variety document received from PokeAPI. */
 export interface IPokeApiPokemon {
+  /** Abilities and whether each one is hidden. */
   abilities: IPokeApiPokemonAbility[];
+  /** The base experience associated with the variety. */
   base_experience: number;
+  /** Form references for this variety. */
   forms: IPokeApiResource[];
+  /** Game-specific indices and their versions. */
   game_indices: IPokeApiPokemonGameIndex[];
+  /** Height in decimeters. */
   height: number;
+  /** Items this variety can hold when encountered. */
   held_items: IPokeApiPokemonHeldItem[];
+  /** The upstream Pokémon ID. */
   id: number;
+  /** Whether this is the default variety. */
   is_default: boolean;
+  /** The URL for encounter data. */
   location_area_encounters: string;
+  /** Move references and learning details. */
   moves: IPokeApiPokemonMoves[];
+  /** The upstream Pokémon resource name. */
   name: string;
+  /** The upstream sort order. */
   order: number;
+  /** The reference to the parent species. */
   species: IPokeApiResource;
+  /** Sprite and official artwork URLs. */
   sprites: IPokeApiPokemonSprites;
+  /** Base stats and effort yields. */
   stats: IPokeApiPokemonStats[];
+  /** The types assigned to this variety. */
   types: IPokeApiPokemonTypes[];
+  /** Weight in hectograms. */
   weight: number;
 }
 
+/** Builds a upstream Pokémon variety fixture from the shared model. */
 export class ZPokeApiPokemonBuilder {
   private _pokemon: IPokeApiPokemon;
 
+  /** Initializes a new instance of this object. */
   public constructor() {
     this.from(new ZPokemonBuilder().build());
   }
 
+  /**
+   * Replaces the fixture using a shared model record and defaults for other upstream
+   * fields.
+   *
+   * @param other -
+   *        The Pokémon variety record to convert.
+   * @returns
+   *        This builder.
+   */
   public from(other: IZPokemon) {
     this._pokemon = {
       abilities: other.abilities.map((a, i) => ({
@@ -174,6 +203,7 @@ export class ZPokeApiPokemonBuilder {
     return this;
   }
 
+  /** Returns a shallow copy of the current upstream fixture. */
   public build() {
     return { ...this._pokemon };
   }

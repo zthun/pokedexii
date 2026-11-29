@@ -22,10 +22,18 @@ import { startCase } from "lodash-es";
 import { useSpecies } from "../species/species-service.mjs";
 import { usePokemonTheme } from "../theme/pokemon-theme.mjs";
 
+/** Props for an evolution node’s species label and artwork. */
 export interface IZEvolutionNodeBubble {
+  /** The evolution stage to display. */
   node: IZEvolutionNode;
 }
 
+/**
+ * Displays a species in an evolution chain and links to its details page.
+ *
+ * @param props -
+ *        The display and resource options for this component.
+ */
 export function ZEvolutionNodeBubble(props: IZEvolutionNodeBubble) {
   const tailor = useFashionTailor();
   const { node } = props;

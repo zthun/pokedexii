@@ -5,6 +5,7 @@ import {
   ZFashionStateBuilder,
 } from "@zthun/fashion-theme";
 
+/** Creates the style used for evolution components. */
 export function createEvolutionFashion() {
   return new ZFashionBuilder()
     .name("Evolution")

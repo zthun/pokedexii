@@ -10,12 +10,20 @@ function createEvolutionService(): IZResourceService<IZEvolution> {
   return new ZResourceService<IZEvolution>(new ZHttpService(), "evolutions");
 }
 
+/** React context for overriding the evolution chain data source. */
 export const ZEvolutionServiceContext = createContext(createEvolutionService());
 
+/** Returns the evolution chain data source from React context. */
 export function useEvolutionService() {
   return use(ZEvolutionServiceContext);
 }
 
+/**
+ * Returns the async state of a evolution chain request.
+ *
+ * @param name -
+ *        The evolution chain ID as a string.
+ */
 export function useEvolution(name: string) {
   const service = useEvolutionService();
   return useAsyncState(() => service.get(name), [name]);

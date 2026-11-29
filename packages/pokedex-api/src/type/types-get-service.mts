@@ -16,14 +16,33 @@ import type { IZResourceGetService } from "../resource/resource-service.mjs";
 import { ZConvertToken } from "../resource/resource-tokens.mjs";
 import type { IPokeApiType } from "./type.mjs";
 
+/** Finds a type in MongoDB and converts the result for the API. */
 @Injectable()
 export class ZTypesGetService implements IZResourceGetService<IZType> {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _dal -
+   *        The document database to query.
+   * @param _converter -
+   *        The converter for upstream documents.
+   */
   public constructor(
     @Inject(ZDatabaseToken) private _dal: IZDatabaseDocument,
     @Inject(ZConvertToken)
     private _converter: IZConverter<IPokeApiType[], IZType[]>,
   ) {}
 
+  /**
+   * Finds a type in its collection.
+   *
+   * @param identification -
+   *        The numeric ID or exact resource name.
+   * @returns
+   *        The matching API record.
+   * @throws
+   *        The promise rejects with NotFoundException if the resource is missing.
+   */
   public async get(identification: string | number): Promise<IZType> {
     const nameFilter = new ZFilterBinaryBuilder()
       .subject("name")

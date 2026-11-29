@@ -14,10 +14,19 @@ import type {
   IPokeApiEvolutionChainLink,
 } from "./poke-api-evolution-chain.mjs";
 
+/** Converts PokeAPI evolution trees and their requirements to the API model. */
 export class ZEvolutionConvert implements IZConverter<
   IPokeApiEvolutionChain,
   IZEvolution
 > {
+  /**
+   * Converts the upstream chain and its branches.
+   *
+   * @param resource -
+   *        The PokeAPI chain to convert.
+   * @returns
+   *        The converted evolution chain.
+   */
   public async convert(resource: IPokeApiEvolutionChain): Promise<IZEvolution> {
     const { id, chain } = resource;
 

@@ -2,6 +2,9 @@ import { ZGender } from "../gender/gender.mjs";
 import type { IZResource } from "../resource/resource.mjs";
 import type { ZType } from "../type/type.mjs";
 
+/**
+ * Actions or events that can initiate an evolution.
+ */
 export enum ZEvolutionTrigger {
   AgileStyleMove = "agile-style-move",
   LevelUp = "level-up",
@@ -18,35 +21,100 @@ export enum ZEvolutionTrigger {
   UseItem = "use-item",
 }
 
+/**
+ * Compares Attack with Defense for a stat-based evolution.
+ */
 export enum ZStatRelationship {
   AttackEqualToDefense = 0,
   AttackGreaterThanDefense = 1,
   AttackLessThanDefense = -1,
 }
 
+/**
+ * One evolution action and its additional requirements.
+ */
 export interface IZEvolutionTrigger extends IZResource<ZEvolutionTrigger> {
+  /**
+   * The minimum affection required.
+   */
   affection?: number;
+  /**
+   * The minimum beauty required.
+   */
   beauty?: number;
+  /**
+   * The required gender.
+   */
   gender?: ZGender;
+  /**
+   * The minimum happiness required.
+   */
   happiness?: number;
+  /**
+   * The name of the item that must be held.
+   */
   held?: string;
+  /**
+   * The name of the item that must be used.
+   */
   item?: string;
+  /**
+   * The minimum level required.
+   */
   level?: number;
+  /**
+   * The resource name of the required location.
+   */
   location?: string;
+  /**
+   * The name of the move that must be known.
+   */
   move?: string;
+  /**
+   * The type of a move that must be known.
+   */
   moveType?: ZType;
+  /**
+   * The species that must be present in the party.
+   */
   partySpecies?: string;
+  /**
+   * The type that must be present in the party.
+   */
   partyType?: ZType;
+  /**
+   * Whether rain is required.
+   */
   rain: boolean;
+  /**
+   * The required comparison between Attack and Defense.
+   */
   stats?: ZStatRelationship;
+  /**
+   * The required time of day, such as `day` or `night`.
+   */
   time?: string;
+  /**
+   * The species that must be received in a trade.
+   */
   trade?: string;
+  /**
+   * Whether the device must be turned upside down.
+   */
   turnUpsideDown: boolean;
 }
 
+/**
+ * Builds an evolution trigger with optional requirements.
+ */
 export class ZEvolutionTriggerBuilder {
   private _trigger: IZEvolutionTrigger;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * Starts with the Other trigger and no additional requirements.
+   */
   public constructor() {
     this._trigger = {
       id: 0,
@@ -63,7 +131,7 @@ export class ZEvolutionTriggerBuilder {
    *        The id of the trigger.
    *
    * @returns
-   *        This object
+   *        This object.
    */
   public id(id: number) {
     this._trigger.id = id;
@@ -167,7 +235,7 @@ export class ZEvolutionTriggerBuilder {
   /**
    * Sets a held item requirement.
    *
-   * @param item -
+   * @param held -
    *        The item to hold.
    *
    * @returns
@@ -179,7 +247,7 @@ export class ZEvolutionTriggerBuilder {
   }
 
   /**
-   * Sets a item requirement.
+   * Sets an item-use requirement.
    *
    * @param item -
    *        The item to use.
@@ -280,7 +348,7 @@ export class ZEvolutionTriggerBuilder {
    * Sets the weather requirement.
    *
    * @param rain -
-   *        True to require rain, false otherwise.
+   *        Whether rain is required. Defaults to true.
    *
    * @returns
    *        This object.
@@ -324,8 +392,8 @@ export class ZEvolutionTriggerBuilder {
   /**
    * Sets a trade requirement.
    *
-   * @param trade -
-   *        The species to trade.
+   * @param species -
+   *        The species that must be received in the trade.
    *
    * @returns
    *        This object.
@@ -336,10 +404,10 @@ export class ZEvolutionTriggerBuilder {
   }
 
   /**
-   * Sets the turn requirement.
+   * Sets whether the device must be turned upside down.
    *
    * @param turn -
-   *        True to require a turn, false otherwise.
+   *        Whether the device must be inverted. Defaults to true.
    *
    * @returns
    *        This object.

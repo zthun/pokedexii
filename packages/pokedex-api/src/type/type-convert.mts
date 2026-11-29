@@ -4,7 +4,16 @@ import { ZTypeBuilder } from "@zthun/pokedex";
 import type { IZConverter } from "../convert/converter.mjs";
 import type { IPokeApiType } from "./type.mjs";
 
+/** Projects upstream damage relations into the API model. */
 export class ZTypeConvert implements IZConverter<IPokeApiType, IZType> {
+  /**
+   * Converts the type and maps its damage relations to type names.
+   *
+   * @param resource -
+   *        The upstream type document.
+   * @returns
+   *        The converted type record.
+   */
   public convert(resource: IPokeApiType): Promise<IZType> {
     const name = resource.name as ZType;
     const doubleDamageTo = resource.damage_relations.double_damage_to.map(

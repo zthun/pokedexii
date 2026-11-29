@@ -18,7 +18,7 @@ import { ZTypeBadges } from "../type/type-badges.js";
  */
 export interface IZSpeciesCard {
   /**
-   * The species name.
+   * The species record used for the name, artwork, and type badges.
    */
   species: IZSpecies;
 
@@ -29,7 +29,10 @@ export interface IZSpeciesCard {
 }
 
 /**
- * A component that displays quick species information.
+ * Shows a species summary with artwork, types, and a view button.
+ *
+ * @param props -
+ *        The species to display and its optional view handler.
  */
 export function ZSpeciesCard(props: IZSpeciesCard) {
   const { species, onClick } = props;

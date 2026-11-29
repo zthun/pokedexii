@@ -11,6 +11,7 @@ import { ZResourceSeedServiceToken } from "../resource/resource-seed-service.mjs
 import { ZSpeciesModule } from "../species/species-module.mjs";
 import { ZTypesModule } from "../type/types-module.mjs";
 
+/** Registers the Pokedex API routes and seeds the database during startup. */
 @Module({
   imports: [
     ZSpeciesModule,
@@ -23,10 +24,17 @@ import { ZTypesModule } from "../type/types-module.mjs";
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class ZPokedexModule {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _resource -
+   *        The service that seeds missing resource collections.
+   */
   public constructor(
     @Inject(ZResourceSeedServiceToken) private _resource: IZResourceSeedService,
   ) {}
 
+  /** Runs the database seeder before the HTTP server starts. */
   public onModuleInit() {
     return this._resource.seed();
   }

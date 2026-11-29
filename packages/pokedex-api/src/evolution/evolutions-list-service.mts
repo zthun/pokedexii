@@ -13,8 +13,19 @@ import type { IZResourceListService } from "../resource/resource-service.mjs";
 import { ZConvertToken, ZSearchToken } from "../resource/resource-tokens.mjs";
 import type { IPokeApiEvolutionChain } from "./poke-api-evolution-chain.mjs";
 
+/** Reads pages of evolution chains from MongoDB. */
 @Injectable()
 export class ZEvolutionsListService implements IZResourceListService<IZEvolution> {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _dal -
+   *        The document database to query.
+   * @param _converter -
+   *        The converter for upstream documents.
+   * @param _search -
+   *        The converter for search terms.
+   */
   public constructor(
     @Inject(ZDatabaseToken) private _dal: IZDatabaseDocument,
     @Inject(ZConvertToken)
@@ -23,6 +34,14 @@ export class ZEvolutionsListService implements IZResourceListService<IZEvolution
     private _search: IZConverter<string | undefined, IZFilter | undefined>,
   ) {}
 
+  /**
+   * Reads the requested page of evolution chains.
+   *
+   * @param request -
+   *        The pagination, sorting, and search options.
+   * @returns
+   *        The converted records and the total match count.
+   */
   public async list(request: IZDataRequest): Promise<IZPage<IZEvolution>> {
     const search = await this._search.convert(request.search);
     const req = new ZDataRequestBuilder().copy(request).filter(search).build();

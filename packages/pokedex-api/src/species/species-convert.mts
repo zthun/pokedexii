@@ -8,11 +8,20 @@ import type { IZConverter } from "../convert/converter.mjs";
 import { ZPokeApiResource } from "../resource/resource.mjs";
 import type { IPokeApiSpecies } from "./species.mjs";
 
+/** Projects an upstream species and its joined varieties into the API model. */
 @Injectable()
 export class ZSpeciesConverter implements IZConverter<
   IPokeApiSpecies,
   IZSpecies
 > {
+  /**
+   * Converts a species and derives its artwork and types from the default variety.
+   *
+   * @param species -
+   *        The upstream species document, optionally joined with Pokémon records.
+   * @returns
+   *        The converted species record.
+   */
   public convert(species: IPokeApiSpecies): Promise<IZSpecies> {
     const evolution = ZPokeApiResource.findId(species.evolution_chain);
 

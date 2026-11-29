@@ -1,5 +1,7 @@
+/** Nest injection token for the Pokedex document database. */
 export const ZDatabaseToken = Symbol();
 
+/** MongoDB collection names used by the API and its PokeAPI importer. */
 export enum ZPokedexCollection {
   Ability = "ability",
   Berry = "berry",

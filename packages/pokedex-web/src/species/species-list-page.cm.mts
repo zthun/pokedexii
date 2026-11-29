@@ -10,6 +10,7 @@ import { ZSpeciesCardComponentModel } from "./species-card.cm.mjs";
  * Represents the component model for the pokedex list page.
  */
 export class ZPokemonListPageComponentModel extends ZCircusComponentModel {
+  /** The CSS selector for the root of the species list page. */
   public static readonly Selector = ".ZSpeciesListPage-root";
 
   /**

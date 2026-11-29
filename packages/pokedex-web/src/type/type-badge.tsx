@@ -20,11 +20,20 @@ import { useMemo } from "react";
 
 import { usePokemonTheme } from "../theme/pokemon-theme.mjs";
 
+/** Props for displaying a Pokémon type badge. */
 export interface IZTypeBadge extends IZComponentStyle, IZComponentAdornment {
+  /** Whether to hide the type name. */
   compact?: boolean;
+  /** The type that determines the icon and styling. */
   type: ZType;
 }
 
+/**
+ * Renders a type icon and optional text label.
+ *
+ * @param props -
+ *        The display and resource options for this component.
+ */
 export function ZTypeBadge(props: IZTypeBadge) {
   const { types } = usePokemonTheme();
   const tailor = useFashionTailor();

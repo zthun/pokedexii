@@ -16,8 +16,17 @@ import type { IZResourceGetService } from "../resource/resource-service.mjs";
 import { ZConvertToken } from "../resource/resource-tokens.mjs";
 import type { IPokeApiEvolutionChain } from "./poke-api-evolution-chain.mjs";
 
+/** Finds a evolution chain in MongoDB and converts the result for the API. */
 @Injectable()
 export class ZEvolutionsGetService implements IZResourceGetService<IZEvolution> {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _dal -
+   *        The document database to query.
+   * @param _converter -
+   *        The converter for upstream documents.
+   */
   public constructor(
     @Inject(ZDatabaseToken) private _dal: IZDatabaseDocument,
     @Inject(ZConvertToken)
@@ -27,6 +36,16 @@ export class ZEvolutionsGetService implements IZResourceGetService<IZEvolution> 
     >,
   ) {}
 
+  /**
+   * Finds a evolution chain in its collection.
+   *
+   * @param identification -
+   *        The numeric evolution chain ID.
+   * @returns
+   *        The matching API record.
+   * @throws
+   *        The promise rejects with NotFoundException if the resource is missing.
+   */
   public async get(identification: string | number): Promise<IZEvolution> {
     const nameFilter = new ZFilterBinaryBuilder()
       .subject("name")

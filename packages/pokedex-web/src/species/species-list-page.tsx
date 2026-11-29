@@ -13,6 +13,7 @@ import { useState } from "react";
 import { ZSpeciesCard } from "./species-card.js";
 import { useSpeciesService } from "./species-service.mjs";
 
+/** Renders the searchable, paginated species list. */
 export function ZSpeciesListPage() {
   const service = useSpeciesService();
   const navigate = useNavigate();

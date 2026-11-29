@@ -6,15 +6,23 @@ import {
   ZFashionStateBuilder,
 } from "@zthun/fashion-theme";
 
+/** Maps each stat to its chart style. */
 export interface IZPokemonThemeStats {
+  /** The Hit Points chart style. */
   hp: IZFashion;
+  /** The Attack chart style. */
   attack: IZFashion;
+  /** The Defense chart style. */
   defense: IZFashion;
+  /** The Special Attack chart style. */
   specialAttack: IZFashion;
+  /** The Special Defense chart style. */
   specialDefense: IZFashion;
+  /** The Speed chart style. */
   speed: IZFashion;
 }
 
+/** Creates the chart style for Hit Points. */
 export function createHpStatFashion() {
   return new ZFashionBuilder()
     .name("HP")
@@ -29,6 +37,7 @@ export function createHpStatFashion() {
     .build();
 }
 
+/** Creates the chart style for Attack. */
 export function createAttackStatFashion() {
   return new ZFashionBuilder()
     .name("Attack")
@@ -43,6 +52,7 @@ export function createAttackStatFashion() {
     .build();
 }
 
+/** Creates the chart style for Defense. */
 export function createDefenseStatFashion() {
   return new ZFashionBuilder()
     .name("Defense")
@@ -57,6 +67,7 @@ export function createDefenseStatFashion() {
     .build();
 }
 
+/** Creates the chart style for Special Attack. */
 export function createSpecialAttackStatFashion() {
   return new ZFashionBuilder()
     .name("Special Attack")
@@ -71,6 +82,7 @@ export function createSpecialAttackStatFashion() {
     .build();
 }
 
+/** Creates the chart style for Special Defense. */
 export function createSpecialDefenseStatFashion() {
   return new ZFashionBuilder()
     .name("Special Defense")
@@ -85,6 +97,7 @@ export function createSpecialDefenseStatFashion() {
     .build();
 }
 
+/** Creates the chart style for Speed. */
 export function createSpeedStatFashion() {
   return new ZFashionBuilder()
     .name("Speed")

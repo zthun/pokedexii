@@ -17,6 +17,12 @@ import { ZTypeBadges } from "../type/type-badges.js";
 import type { IZPokemonResourceCard } from "./pokemon-resource-card.mjs";
 import { usePokemon } from "./pokemon-service.mjs";
 
+/**
+ * Renders the selected variety’s dimensions, types, abilities, and weaknesses.
+ *
+ * @param props -
+ *        The display and resource options for this component.
+ */
 export function ZPokemonAttributesCard(props: IZPokemonResourceCard) {
   const { pokemonName } = props;
   const [pokemon] = usePokemon(pokemonName);

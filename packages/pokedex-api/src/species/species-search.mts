@@ -7,11 +7,20 @@ import {
 
 import type { IZConverter } from "../convert/converter.mjs";
 
+/** Builds search filters for species IDs, names, and variety types. */
 @Injectable()
 export class ZSpeciesSearch implements IZConverter<
   string | undefined,
   IZFilter | undefined
 > {
+  /**
+   * Builds a filter that accepts a match on any of the three searchable fields.
+   *
+   * @param search -
+   *        A species ID, name pattern, or type name.
+   * @returns
+   *        The filter, or undefined when the search is empty.
+   */
   public convert(search: string | undefined): Promise<IZFilter | undefined> {
     if (!search) {
       return Promise.resolve(undefined);

@@ -14,6 +14,12 @@ import { usePokemonTheme } from "../theme/pokemon-theme.mjs";
 import type { IZPokemonResourceCard } from "./pokemon-resource-card.mjs";
 import { usePokemon } from "./pokemon-service.mjs";
 
+/**
+ * Renders base stats and effort yields for the selected variety.
+ *
+ * @param props -
+ *        The display and resource options for this component.
+ */
 export function ZPokemonStatsCard(props: IZPokemonResourceCard) {
   const { pokemonName } = props;
   const [pokemon] = usePokemon(pokemonName);

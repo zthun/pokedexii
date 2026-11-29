@@ -14,6 +14,12 @@ import { ZEvolutionNodeList } from "./evolution-node-list.js";
 import type { IZEvolutionResourceCard } from "./evolution-resource-card.js";
 import { useEvolution } from "./evolution-service.mjs";
 
+/**
+ * Loads and displays a branching evolution chain.
+ *
+ * @param props -
+ *        The display and resource options for this component.
+ */
 export function ZEvolutionChainCard(props: IZEvolutionResourceCard) {
   const tailor = useFashionTailor();
   const device = useFashionDevice();

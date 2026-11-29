@@ -11,6 +11,7 @@ const DefaultRequest = new ZDataRequestBuilder()
   .sort(new ZSortBuilder().ascending("name").build())
   .build();
 
+/** Renders the list of types and their damage relations. */
 export function ZTypeListPage() {
   const service = useTypeService();
   const [template, setTemplate] = useState(DefaultRequest);

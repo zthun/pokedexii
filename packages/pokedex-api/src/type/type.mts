@@ -34,26 +34,48 @@ interface IPokeApiTypePokemon {
   slot: number;
 }
 
+/** Type document received from PokeAPI. */
 export interface IPokeApiType {
+  /** The current offensive and defensive damage relations. */
   damage_relations: IPokeApiTypeDamageRelation;
+  /** Game indices by generation. */
   game_indices: IPokeApiTypeGameIndex[];
+  /** The generation that introduced the type. */
   generation: IPokeApiResource;
+  /** The upstream type ID. */
   id: number;
+  /** The historical damage class for the type. */
   move_damage_class: IPokeApiResource;
+  /** Move references for this type. */
   moves: IPokeApiResource[];
+  /** The upstream type resource name. */
   name: string;
+  /** Localized names for the type. */
   names: IPokeApiTypeName[];
+  /** Earlier damage relations grouped by generation. */
   past_damage_relations: IPokeApiPastDamageRelation[];
+  /** Pokémon references and their type slots. */
   pokemon: IPokeApiTypePokemon[];
 }
 
+/** Builds a upstream type fixture from the shared model. */
 export class ZPokeApiTypeBuilder {
   private _type: IPokeApiType;
 
+  /** Initializes a new instance of this object. */
   public constructor() {
     this.from(new ZTypeBuilder().build());
   }
 
+  /**
+   * Replaces the fixture using a shared model record and defaults for other upstream
+   * fields.
+   *
+   * @param type -
+   *        The type record to convert.
+   * @returns
+   *        This builder.
+   */
   public from(type: IZType): this {
     this._type = {
       damage_relations: {
@@ -89,6 +111,7 @@ export class ZPokeApiTypeBuilder {
     return this;
   }
 
+  /** Returns a deep copy of the current upstream fixture. */
   public build() {
     return structuredClone(this._type);
   }

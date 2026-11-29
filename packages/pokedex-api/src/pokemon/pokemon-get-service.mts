@@ -16,14 +16,33 @@ import type { IZResourceGetService } from "../resource/resource-service.mjs";
 import { ZConvertToken } from "../resource/resource-tokens.mjs";
 import type { IPokeApiPokemon } from "./pokemon.mjs";
 
+/** Finds a Pokémon variety in MongoDB and converts the result for the API. */
 @Injectable()
 export class ZPokemonGetService implements IZResourceGetService<IZPokemon> {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _dal -
+   *        The document database to query.
+   * @param _converter -
+   *        The converter for upstream documents.
+   */
   public constructor(
     @Inject(ZDatabaseToken) private _dal: IZDatabaseDocument,
     @Inject(ZConvertToken)
     private readonly _converter: IZConverter<IPokeApiPokemon[], IZPokemon[]>,
   ) {}
 
+  /**
+   * Finds a Pokémon variety in its collection.
+   *
+   * @param identification -
+   *        The numeric ID or exact resource name.
+   * @returns
+   *        The matching API record.
+   * @throws
+   *        The promise rejects with NotFoundException if the resource is missing.
+   */
   public async get(identification: string | number): Promise<IZPokemon> {
     const nameFilter = new ZFilterBinaryBuilder()
       .subject("name")

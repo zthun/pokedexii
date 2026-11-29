@@ -7,10 +7,18 @@ import { ZResourceCard } from "../resource/resource-card.js";
 import { usePokemonTheme } from "../theme/pokemon-theme.mjs";
 import { ZTypeBadges } from "./type-badges.js";
 
+/** Props for displaying the damage relations of a type. */
 export interface IZTypeCard {
+  /** The type and the damage relations to display. */
   value: IZType;
 }
 
+/**
+ * Renders a type’s offensive and defensive damage relations.
+ *
+ * @param props -
+ *        The type record to display.
+ */
 export function ZTypeCard(props: IZTypeCard) {
   const { value } = props;
   const { types } = usePokemonTheme();

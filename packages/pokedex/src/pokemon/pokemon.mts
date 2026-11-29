@@ -4,20 +4,20 @@ import type { IZResource } from "../resource/resource.mjs";
 import { ZType } from "../type/type.mjs";
 
 /**
- * The maximum base stat a pokemon can have.
+ * The upper bound used to display individual Pokémon base stats.
  */
 export const ZPokemonMaxBaseStat = 255;
 
 /**
- * A stat value
+ * A Pokémon base stat and its effort yield.
  */
 export interface IZPokemonStat {
   /**
-   * Base stat upon capture.
+   * The base value for this stat.
    */
   base: number;
   /**
-   * Effort gain upon level up.
+   * The effort value awarded for defeating this variety.
    */
   effort: number;
 }
@@ -27,7 +27,7 @@ export interface IZPokemonStat {
  */
 export interface IZPokemonWeakness {
   /**
-   * The type.
+   * The attacking type that deals increased damage.
    */
   type: ZType;
 
@@ -46,7 +46,7 @@ export interface IZPokemonAbility {
    */
   name: string;
   /**
-   * Whether or not the ability is hidden.
+   * Whether this is a hidden ability.
    */
   hidden: boolean;
 }
@@ -69,11 +69,29 @@ export interface IZPokemon extends IZResource {
    * The stat list for the pokemon.
    */
   stats: {
+    /**
+     * Hit Points.
+     */
     hp: IZPokemonStat;
+    /**
+     * Physical Attack.
+     */
     attack: IZPokemonStat;
+    /**
+     * Physical Defense.
+     */
     defense: IZPokemonStat;
+    /**
+     * Special Attack.
+     */
     specialAttack: IZPokemonStat;
+    /**
+     * Special Defense.
+     */
     specialDefense: IZPokemonStat;
+    /**
+     * Speed.
+     */
     speed: IZPokemonStat;
   };
 
@@ -133,15 +151,12 @@ export class ZPokemonBuilder {
   }
 
   /**
-   * Who's that pokemon? Sets the national id.
+   * Sets the variety ID and derives its default artwork URL.
    *
-   * This will also set the default value for the artwork
-   * given some major assumptions.  This value may not always
-   * be correct for the artwork, but you can use it for demos
-   * and test cases assuming that it continues to be valid.
+   * Call artwork after setting the ID to use a different URL.
    *
    * @param id -
-   *        The national id of the pokemon.
+   *        The numeric Pokémon resource ID.
    *
    * @returns
    *        A reference to this object.
@@ -152,7 +167,12 @@ export class ZPokemonBuilder {
   }
 
   /**
-   * Sets the name of the pokemon.
+   * Sets the resource name of the Pokémon variety.
+   *
+   * @param name -
+   *        The variety resource name.
+   * @returns
+   *        This builder.
    */
   public name(name: string): this {
     this._pokemon.name = name;
@@ -174,7 +194,7 @@ export class ZPokemonBuilder {
   }
 
   /**
-   * Builds the artwork from the standard github content.
+   * Sets the official artwork URL in the PokeAPI sprites repository.
    *
    * @param id -
    *        The id number of the pokemon.
@@ -271,7 +291,7 @@ export class ZPokemonBuilder {
    * @param ability -
    *        The name of the ability.
    * @param hidden -
-   *        Whether or not the ability is hidden.
+   *        Whether the ability is hidden. Defaults to false.
    *
    * @returns
    *        This object.
@@ -523,7 +543,7 @@ export class ZPokemonBuilder {
   }
 
   /**
-   * Sets Charizard's Mega X variant information.
+   * Sets sample data for Charizard’s Mega X variant.
    *
    * It's better to retrieve this from something like the pokeapi,
    * but this just sets limited information which is good for
@@ -552,7 +572,7 @@ export class ZPokemonBuilder {
   }
 
   /**
-   * Sets Charizard's Mega X variant information.
+   * Sets sample data for Charizard’s Mega Y variant.
    *
    * It's better to retrieve this from something like the pokeapi,
    * but this just sets limited information which is good for
@@ -581,7 +601,7 @@ export class ZPokemonBuilder {
   }
 
   /**
-   * Sets Charizard's Mega X variant information.
+   * Sets sample G-Max attributes on a record with the Mega Y ID and name.
    *
    * It's better to retrieve this from something like the pokeapi,
    * but this just sets limited information which is good for

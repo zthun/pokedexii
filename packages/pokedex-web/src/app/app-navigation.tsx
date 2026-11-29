@@ -13,6 +13,7 @@ import { ZHorizontalAnchor } from "@zthun/helpful-fn";
 import { startCase } from "lodash-es";
 import { useState } from "react";
 
+/** Renders navigation links for the Pokémon and type lists. */
 export function ZPokedexNavigation() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);

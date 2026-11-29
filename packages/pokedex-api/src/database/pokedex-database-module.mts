@@ -5,6 +5,7 @@ import { env } from "process";
 
 import { ZDatabaseToken } from "./pokedex-database.mjs";
 
+/** Provides the MongoDB connection for the Pokedex database. */
 @Module({
   providers: [
     {

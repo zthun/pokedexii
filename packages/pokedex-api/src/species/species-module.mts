@@ -14,6 +14,7 @@ import { ZSpeciesGetService } from "./species-get-service.mjs";
 import { ZSpeciesListService } from "./species-list-service.mjs";
 import { ZSpeciesSearch } from "./species-search.mjs";
 
+/** Registers the HTTP routes and data providers for species. */
 @Module({
   imports: [ZPokedexDatabaseModule],
   controllers: [ZSpeciesController],

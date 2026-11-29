@@ -17,15 +17,30 @@ import {
 import type { IPokeApiType } from "../type/type.mjs";
 import type { IPokeApiPokemon } from "./pokemon.mjs";
 
+/** Converts PokeAPI Pokémon records and calculates weaknesses from their types. */
 @Injectable()
 export class ZPokemonConvert implements IZConverter<
   IPokeApiPokemon[],
   IZPokemon[]
 > {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _dal -
+   *        The database used to look up type damage relations.
+   */
   public constructor(
     @Inject(ZDatabaseToken) private readonly _dal: IZDatabaseDocument,
   ) {}
 
+  /**
+   * Converts upstream Pokémon documents to API records.
+   *
+   * @param resources -
+   *        The upstream Pokémon records to convert.
+   * @returns
+   *        The converted records with weakness multipliers.
+   */
   public async convert(resources: IPokeApiPokemon[]): Promise<IZPokemon[]> {
     const $types = await this._dal.read<IPokeApiType>(ZPokedexCollection.Type);
     const $typeLookup = keyBy($types, (t) => t.name);

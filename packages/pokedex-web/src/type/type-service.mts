@@ -9,8 +9,10 @@ function createTypeService(): IZResourceService<IZType> {
   return new ZResourceService(new ZHttpService(), "types");
 }
 
+/** React context for overriding the type data source. */
 export const ZTypeServiceContext = createContext(createTypeService());
 
+/** Returns the type data source from React context. */
 export function useTypeService() {
   return use(ZTypeServiceContext);
 }

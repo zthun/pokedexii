@@ -1,13 +1,21 @@
 /**
- * Represents a resource that has a name.
+ * Identifies a Pokedex resource by its numeric ID and name.
  *
- * Every resource in the pokemon world has a name and this
- * serves as an id to the given resource.
+ * @typeParam N -
+ *        The allowed names for the resource.
+ * @typeParam I -
+ *        The allowed numeric IDs for the resource.
  */
 export interface IZResource<
   N extends string = string,
   I extends number = number,
 > {
+  /**
+   * The numeric identifier within the resource collection.
+   */
   id: I;
+  /**
+   * The resource name, such as `bulbasaur`.
+   */
   name: N;
 }

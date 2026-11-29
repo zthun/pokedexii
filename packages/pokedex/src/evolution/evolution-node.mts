@@ -11,30 +11,34 @@ import {
  */
 export interface IZEvolutionNode {
   /**
-   * The name of the pokemon species involved at this level of the chain.
+   * The resource name of the Pokémon species at this stage.
    */
   species: string;
 
   /**
-   * The options for the next stage of evolution.  Will be empty
-   * if this is the maximum level or if a pokemon species has
-   * no evolution.
+   * The possible next stages. The list is empty at the end of a branch.
    */
   next: IZEvolutionNode[];
 
   /**
-   * The triggers that cause the pokemon to evolve.
-   *
-   * All triggers must be true in order to trigger the evolution.
-   * If this is empty, then it implies that there is no trigger for
-   * evolution and the pokemon is simply caught in the wild.
+   * The alternative ways to reach this stage from the previous one.
+   * Each trigger groups the requirements for one way to evolve. The first
+   * stage of the chain has no incoming evolution.
    */
   triggers: IZEvolutionTrigger[];
 }
 
+/**
+ * Builds an evolution stage with incoming triggers and branches to later stages.
+ */
 export class ZEvolutionNodeBuilder {
   private _node: IZEvolutionNode;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * Starts with a placeholder species and no triggers or branches.
+   */
   public constructor() {
     this._node = {
       next: [],
@@ -60,7 +64,7 @@ export class ZEvolutionNodeBuilder {
   /**
    * Sets the possible next evolution options in the evolution phase.
    *
-   * @param evolutions -
+   * @param phases -
    *        The list of possible evolutions from this phase.
    *
    * @returns
@@ -85,7 +89,7 @@ export class ZEvolutionNodeBuilder {
   }
 
   /**
-   * Sets the triggers that must be met for the pokemon to evolve.
+   * Replaces the alternative triggers that lead to this stage.
    *
    * @param triggers -
    *        The list of triggers.
@@ -351,7 +355,7 @@ export class ZEvolutionNodeBuilder {
   }
 
   /**
-   * Constructs the evolution chain for Glaceon.
+   * Adds the sample evolution requirements for Sylveon.
    *
    * @returns
    *        This object.
@@ -633,7 +637,7 @@ export class ZEvolutionNodeBuilder {
    * Builds the evolution object.
    *
    * @returns
-   *        The built evolution.
+   *        A deep copy of the current evolution node.
    */
   public build(): IZEvolutionNode {
     return structuredClone(this._node);

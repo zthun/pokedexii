@@ -7,6 +7,7 @@ import { ZTypeBadgeComponentModel } from "../type/type-badge.cm.mjs";
  * Represents the component model for a Pokemon card.
  */
 export class ZSpeciesCardComponentModel extends ZCircusComponentModel {
+  /** The CSS selector for the root of a species card. */
   public static readonly Selector = ".ZSpeciesCard-root";
 
   /**

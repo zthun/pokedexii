@@ -7,14 +7,22 @@ import { ZEvolutionNodeBuilder } from "./evolution-node.mjs";
  */
 export interface IZEvolution extends IZResource {
   /**
-   * Represents the head node.
+   * The first stage of the chain, with branches for later stages.
    */
   head: IZEvolutionNode;
 }
 
+/**
+ * Builds an evolution chain from its ID and first stage.
+ */
 export class ZEvolutionBuilder {
   private _evolution: IZEvolution;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * Starts with ID zero and a placeholder first stage.
+   */
   public constructor() {
     this._evolution = {
       id: 0,
@@ -24,10 +32,10 @@ export class ZEvolutionBuilder {
   }
 
   /**
-   * Sets the evolution name.
+   * Sets the chain ID and its string representation as the resource name.
    *
    * @param id -
-   *        The name id.
+   *        The numeric evolution chain ID.
    *
    * @returns
    *        This object.
@@ -155,7 +163,7 @@ export class ZEvolutionBuilder {
    * Builds the evolution object.
    *
    * @returns
-   *        The built evolution.
+   *        A deep copy of the current evolution chain.
    */
   public build(): IZEvolution {
     return structuredClone(this._evolution);

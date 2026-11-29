@@ -17,13 +17,23 @@ import { isStateErrored, isStateLoading } from "@zthun/helpful-react";
 import { castArray, find } from "lodash-es";
 import type { ReactNode } from "react";
 
+/** Props for a card that renders async resources. */
 export interface IZResourceCard<T> extends IZComponentName, IZComponentStyle {
+  /** Additional display props forwarded to the card. */
   CardProps?: Omit<IZCard, "children" | "loading" | "name" | "className">;
 
+  /** One resource state or a list of resource states. */
   resource: ZAsyncDataState<T> | ZAsyncDataState<T>[];
+  /** Renders the loaded records in the order supplied. */
   children: (resource: T[]) => ReactNode | ReactNode[];
 }
 
+/**
+ * Displays loading and error states before rendering loaded resource data.
+ *
+ * @param props -
+ *        The display and resource options for this component.
+ */
 export function ZResourceCard<T>(props: IZResourceCard<T>) {
   const { CardProps, children, className, name, resource } = props;
   const { error } = useFashionTheme();

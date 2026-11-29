@@ -19,9 +19,16 @@ import { ZResourceCard } from "../resource/resource-card.js";
 import type { IZSpeciesResourceCard } from "./species-resource-card.mjs";
 import { useSpecies } from "./species-service.mjs";
 
+/** Selects a species and optionally controls the selected variety index. */
 export interface IZSpeciesVarietiesCard
   extends IZSpeciesResourceCard, IZComponentValue<number> {}
 
+/**
+ * Lets the user browse the available varieties of a species.
+ *
+ * @param props -
+ *        The display and resource options for this component.
+ */
 export function ZSpeciesVarietiesCard(props: IZSpeciesVarietiesCard) {
   const { speciesName, value, onValueChange } = props;
   const [species] = useSpecies(speciesName);

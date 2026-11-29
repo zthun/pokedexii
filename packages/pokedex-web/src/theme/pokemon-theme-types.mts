@@ -7,8 +7,10 @@ import {
 } from "@zthun/fashion-theme";
 import type { ZType } from "@zthun/pokedex";
 
+/** Maps Pokémon types to their badge styles. */
 export interface IZPokemonThemeTypes extends Record<ZType, IZFashion> {}
 
+/** Creates the badge style for the Bug type. */
 export function createBugTypeFashion() {
   return new ZFashionBuilder()
     .name("Bug")
@@ -24,6 +26,7 @@ export function createBugTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Dark type. */
 export function createDarkTypeFashion() {
   return new ZFashionBuilder()
     .name("Dark")
@@ -39,6 +42,7 @@ export function createDarkTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Dragon type. */
 export function createDragonTypeFashion() {
   return new ZFashionBuilder()
     .name("Dragon")
@@ -54,6 +58,7 @@ export function createDragonTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Electric type. */
 export function createElectricTypeFashion() {
   return new ZFashionBuilder()
     .name("Electric")
@@ -69,6 +74,7 @@ export function createElectricTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Fairy type. */
 export function createFairyTypeFashion() {
   return new ZFashionBuilder()
     .name("Fairy")
@@ -84,6 +90,7 @@ export function createFairyTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Fighting type. */
 export function createFightingTypeFashion() {
   return new ZFashionBuilder()
     .name("Fighting")
@@ -99,6 +106,7 @@ export function createFightingTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Fire type. */
 export function createFireTypeFashion() {
   return new ZFashionBuilder()
     .name("Fire")
@@ -114,6 +122,7 @@ export function createFireTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Flying type. */
 export function createFlyingTypeFashion() {
   return new ZFashionBuilder()
     .name("Flying")
@@ -129,6 +138,7 @@ export function createFlyingTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Ghost type. */
 export function createGhostTypeFashion() {
   return new ZFashionBuilder()
     .name("Ghost")
@@ -144,6 +154,7 @@ export function createGhostTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Grass type. */
 export function createGrassTypeFashion() {
   return new ZFashionBuilder()
     .name("Grass")
@@ -159,6 +170,7 @@ export function createGrassTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Ground type. */
 export function createGroundTypeFashion() {
   return new ZFashionBuilder()
     .name("Ground")
@@ -174,6 +186,7 @@ export function createGroundTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Ice type. */
 export function createIceTypeFashion() {
   return new ZFashionBuilder()
     .name("Ice")
@@ -189,6 +202,7 @@ export function createIceTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Normal type. */
 export function createNormalTypeFashion() {
   return new ZFashionBuilder()
     .name("Normal")
@@ -204,6 +218,7 @@ export function createNormalTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Poison type. */
 export function createPoisonTypeFashion() {
   return new ZFashionBuilder()
     .name("Poison")
@@ -219,6 +234,7 @@ export function createPoisonTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Psychic type. */
 export function createPsychicTypeFashion() {
   return new ZFashionBuilder()
     .name("Psychic")
@@ -234,6 +250,7 @@ export function createPsychicTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Rock type. */
 export function createRockTypeFashion() {
   return new ZFashionBuilder()
     .name("Rock")
@@ -249,6 +266,7 @@ export function createRockTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Steel type. */
 export function createSteelTypeFashion() {
   return new ZFashionBuilder()
     .name("Steel")
@@ -264,6 +282,7 @@ export function createSteelTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Shadow type. */
 export function createShadowTypeFashion() {
   return new ZFashionBuilder()
     .name("Shadow")
@@ -279,6 +298,7 @@ export function createShadowTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Unknown type. */
 export function createUnknownTypeFashion() {
   return new ZFashionBuilder()
     .name("Unknown")
@@ -294,6 +314,7 @@ export function createUnknownTypeFashion() {
     .build();
 }
 
+/** Creates the badge style for the Water type. */
 export function createWaterTypeFashion() {
   return new ZFashionBuilder()
     .name("Water")

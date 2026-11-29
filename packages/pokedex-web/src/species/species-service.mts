@@ -11,12 +11,20 @@ function createSpeciesService(): IZResourceService<IZSpecies> {
   return new ZResourceService<IZSpecies>(new ZHttpService(), "species");
 }
 
+/** React context for overriding the species data source. */
 export const ZSpeciesServiceContext = createContext(createSpeciesService());
 
+/** Returns the species data source from React context. */
 export function useSpeciesService() {
   return use(ZSpeciesServiceContext);
 }
 
+/**
+ * Returns the async state of a species request.
+ *
+ * @param name -
+ *        The resource name. An empty value yields a placeholder record.
+ */
 export function useSpecies(name: string | null | undefined) {
   const service = useSpeciesService();
   return useAsyncState(

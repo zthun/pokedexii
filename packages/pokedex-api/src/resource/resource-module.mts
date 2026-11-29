@@ -7,6 +7,7 @@ import {
   ZResourceSeedServiceToken,
 } from "./resource-seed-service.mjs";
 
+/** Provides the HTTP client and database seeder used to import PokeAPI resources. */
 @Module({
   imports: [ZHttpModule, ZPokedexDatabaseModule],
   providers: [

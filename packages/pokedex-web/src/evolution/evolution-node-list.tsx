@@ -18,10 +18,18 @@ import { useState } from "react";
 
 import { ZEvolutionNodeBubble } from "./evolution-node-bubble.js";
 
+/** Props for rendering the branches at an evolution stage. */
 export interface IZEvolutionNodeList extends IZComponentName {
+  /** The possible species at this stage. */
   nodes: IZEvolutionNode[];
 }
 
+/**
+ * Renders the current stage and lets the user browse alternative branches.
+ *
+ * @param props -
+ *        The display and resource options for this component.
+ */
 export function ZEvolutionNodeList(props: IZEvolutionNodeList) {
   const { nodes } = props;
   const [index, setIndex] = useState(0);

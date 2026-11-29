@@ -13,6 +13,7 @@ import { ZPokemonConvert } from "./pokemon-convert.mjs";
 import { ZPokemonGetService } from "./pokemon-get-service.mjs";
 import { ZPokemonListService } from "./pokemon-list-service.mjs";
 
+/** Registers the HTTP routes and data providers for Pokémon varieties. */
 @Module({
   imports: [ZPokedexDatabaseModule],
   controllers: [ZPokemonController],

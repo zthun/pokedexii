@@ -19,11 +19,20 @@ function typeIsPokemonWeakness(t: any): t is IZPokemonWeakness {
   );
 }
 
+/** Props for displaying multiple types or weaknesses. */
 export interface IZTypeBadges extends IZComponentStyle {
+  /** Types and weakness records to render in order. */
   types: (ZType | IZPokemonWeakness)[];
+  /** Whether to use icon-only badges. */
   compact?: boolean;
 }
 
+/**
+ * Renders type or weakness badges and highlights quadruple damage.
+ *
+ * @param props -
+ *        The display and resource options for this component.
+ */
 export function ZTypeBadges(props: IZTypeBadges) {
   const { className, compact, types } = props;
 
