@@ -1,6 +1,6 @@
 {
   "name": "@zthun/pokedexii",
-  "description": "Gotta catch 'em all.",
+  "description": "Self hosted pokedex.",
   "author": "Anthony Bonta",
   "license": "MIT",
   "type": "module",
