@@ -1,6 +1,6 @@
 {
   "name": "@zthun/pokedex-api",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "description": "An API backend for pokedexii that allows complex queries and faster load times.",
   "author": "Anthony Bonta",
   "license": "MIT",
@@ -31,7 +31,7 @@
     "@zthun/helpful-query": "^11.3.1",
     "@zthun/lumberjacky-log": "^4.0.14",
     "@zthun/lumberjacky-nest": "^4.0.14",
-    "@zthun/pokedex": "^2.1.5",
+    "@zthun/pokedex": "^2.1.6",
     "@zthun/webigail-http": "^5.2.1",
     "@zthun/webigail-nest": "^5.2.1",
     "@zthun/webigail-url": "^5.2.1",
