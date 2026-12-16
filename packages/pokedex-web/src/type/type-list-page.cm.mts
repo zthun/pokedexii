@@ -9,9 +9,9 @@ export class ZTypeListPageComponentModel extends ZCircusComponentModel {
   /** The CSS selector for the root of the type list page. */
   public static readonly Selector = ".ZTypeListPage-root";
 
-  /** Wraps the list as a grid view model. */
+  /** Finds the grid inside the page card. */
   public grid(): Promise<ZGridViewComponentModel> {
-    return Promise.resolve(new ZGridViewComponentModel(this.driver));
+    return ZCircusBy.first(this.driver, ZGridViewComponentModel);
   }
 
   /** Finds the rendered type cards. */
