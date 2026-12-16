@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.2.0](https://github.com/zthun/pokedexii/compare/v2.1.6...v2.2.0) (2026-12-16)
+
+### Features
+
+- layout is now the new explorer style layout ([db052c6](https://github.com/zthun/pokedexii/commit/db052c6c73b6905f1ef451b11845f5c13ef142f8))
+
 ## [2.1.6](https://github.com/zthun/pokedexii/compare/v2.1.5...v2.1.6) (2026-12-16)
 
 **Note:** Version bump only for package @zthun/pokedexii
