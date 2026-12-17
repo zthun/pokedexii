@@ -1,33 +1,42 @@
-import { ZCircusBy, ZCircusComponentModel } from "@zthun/cirque";
-import { ZGridViewComponentModel } from "@zthun/fashion-boutique";
-import type { ZType } from "@zthun/pokedex";
+import { ZCircusComponentModel } from "@zthun/cirque";
 
-import { ZTypeCardComponentModel } from "./type-card.cm.mjs";
+import { ZResourceCardComponentModel } from "../resource/resource-card.cm.mjs";
 
-/** Provides test access to the type list page. */
+/** Provides test access to the type effectiveness chart. */
 export class ZTypeListPageComponentModel extends ZCircusComponentModel {
-  /** The CSS selector for the root of the type list page. */
   public static readonly Selector = ".ZTypeListPage-root";
 
-  /** Wraps the list as a grid view model. */
-  public grid(): Promise<ZGridViewComponentModel> {
-    return Promise.resolve(new ZGridViewComponentModel(this.driver));
+  public async card(): Promise<ZResourceCardComponentModel> {
+    return Promise.resolve(new ZResourceCardComponentModel(this.driver));
   }
 
-  /** Finds the rendered type cards. */
-  public async cards(): Promise<ZTypeCardComponentModel[]> {
-    return ZCircusBy.all(this.driver, ZTypeCardComponentModel);
+  public async load() {
+    const card = await this.card();
+    await card.load();
   }
 
-  /**
-   * Finds the card for the given type.
-   *
-   * @param type -
-   *        The type to look up.
-   * @returns
-   *        The matching card, or null if absent.
-   */
-  public async card(type: ZType): Promise<ZTypeCardComponentModel | null> {
-    return ZCircusBy.optional(this.driver, ZTypeCardComponentModel, type);
+  public async chart() {
+    const columns = await this.driver.query("thead th[scope=col]");
+    const rows = await this.driver.query("tbody tr");
+
+    const defenders = columns.map((c) => c.attribute("data-defender"));
+
+    const attacks = rows.map(async (row) => {
+      const _attacker = await row.select("th");
+      const attacker = await _attacker.attribute("data-attacker");
+
+      const _damages = await row.query("td");
+      const damage = _damages.map((c) => c.text());
+
+      return {
+        attacker,
+        damage: await Promise.all(damage),
+      };
+    });
+
+    return {
+      defenders: await Promise.all(defenders),
+      attacks: await Promise.all(attacks),
+    };
   }
 }

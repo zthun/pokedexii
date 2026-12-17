@@ -82,7 +82,7 @@ export class ZTypeBuilder {
       halfDamageTo: [],
       noDamageFrom: [],
       noDamageTo: [],
-      artwork: "/svg/normal.svg",
+      artwork: "/images/types/normal.png",
     };
   }
 
@@ -109,7 +109,7 @@ export class ZTypeBuilder {
    */
   public name(type: ZType) {
     this._type.name = type;
-    this._type.artwork = `/svg/${type}.svg`;
+    this._type.artwork = `/images/types/${type}.png`;
     return this;
   }
 

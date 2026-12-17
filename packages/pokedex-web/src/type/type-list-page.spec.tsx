@@ -1,14 +1,11 @@
-import { ZCircusBy } from "@zthun/cirque";
+import type { IZCircusDriver, IZCircusSetup } from "@zthun/cirque";
+import { ZCircusBy, ZCircusDestroy } from "@zthun/cirque";
 import { ZCircusSetupRenderer } from "@zthun/cirque-du-react";
-import {
-  ZDataRequestBuilder,
-  ZDataSourceStatic,
-  ZFilterBinaryBuilder,
-} from "@zthun/helpful-query";
+import { ZDataSourceStatic } from "@zthun/helpful-query";
 import type { IZType } from "@zthun/pokedex";
-import { ZType, ZTypeBuilder } from "@zthun/pokedex";
+import { ZTypeBuilder } from "@zthun/pokedex";
 import type { Mocked } from "vitest";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mock } from "vitest-mock-extended";
 
 import type { IZResourceService } from "../resource/resource-service.mjs";
@@ -17,73 +14,52 @@ import { ZTypeListPage } from "./type-list-page.js";
 import { ZTypeServiceContext } from "./type-service.mjs";
 
 describe("ZTypeListPage", () => {
-  let fire: IZType;
-  let flying: IZType;
-  let ground: IZType;
-  let types: IZType[];
+  const ground = new ZTypeBuilder().ground().build();
+  const electric = new ZTypeBuilder().electric().build();
+  const water = new ZTypeBuilder().water().build();
 
-  let typeService: Mocked<IZResourceService<IZType>>;
+  const types = [ground, electric, water];
+
+  let _renderer: IZCircusSetup;
+  let _driver: IZCircusDriver;
+
+  let _types: Mocked<IZResourceService<IZType>>;
+
+  afterEach(() => ZCircusDestroy.sequential(_driver, _renderer));
+
+  beforeEach(() => {
+    const source = new ZDataSourceStatic(types);
+
+    _types = mock<IZResourceService<IZType>>();
+    _types.retrieve.mockImplementation((r) => source.retrieve(r));
+  });
 
   const createTestTarget = async () => {
     const element = (
-      <ZTypeServiceContext value={typeService}>
+      <ZTypeServiceContext value={_types}>
         <ZTypeListPage />
       </ZTypeServiceContext>
     );
 
-    const driver = await new ZCircusSetupRenderer(element).setup();
-    const target = await ZCircusBy.first(driver, ZTypeListPageComponentModel);
+    _renderer = new ZCircusSetupRenderer(element);
+    _driver = await _renderer.setup();
 
-    const grid = await target.grid();
-    const suspense = await grid.suspense();
-    await suspense.load();
-
-    return target;
+    return ZCircusBy.first(_driver, ZTypeListPageComponentModel);
   };
 
-  beforeEach(() => {
-    fire = new ZTypeBuilder().fire().build();
-    flying = new ZTypeBuilder().flying().build();
-    ground = new ZTypeBuilder().ground().build();
-    types = [fire, flying, ground];
-
-    const source = new ZDataSourceStatic(types);
-
-    typeService = mock();
-    typeService.retrieve.mockImplementation((r) => source.retrieve(r));
-    typeService.count.mockImplementation((r) => source.count(r));
-    typeService.get.mockImplementation(async (t) => {
-      const filter = new ZFilterBinaryBuilder()
-        .subject("name")
-        .equal()
-        .value(t)
-        .build();
-      const request = new ZDataRequestBuilder().filter(filter).size(1).build();
-      const [result] = await source.retrieve(request);
-      return result;
-    });
-  });
-
-  it("should render all types", async () => {
+  it("reads outgoing damage across each row and leaves neutral cells blank", async () => {
     // Arrange.
     const target = await createTestTarget();
+    await target.load();
 
     // Act.
-    const cards = await target.cards();
-    const _fire = await target.card(fire.name);
-    const _flying = await target.card(flying.name);
-    const _ground = await target.card(ground.name);
-    await _fire?.asResourceCard().load();
-    await _flying?.asResourceCard().load();
-    await _ground?.asResourceCard().load();
-    const __fire = await _fire?.type();
-    const __flying = await _flying?.type();
-    const __ground = await _ground?.type();
+    const { attacks } = await target.chart();
 
     // Assert.
-    expect(cards.length).toEqual(types.length);
-    expect(__fire).toEqual(ZType.Fire);
-    expect(__flying).toEqual(ZType.Flying);
-    expect(__ground).toEqual(ZType.Ground);
+    expect(attacks).toEqual([
+      { attacker: electric.name, damage: ["1/2", "0", "2"] },
+      { attacker: ground.name, damage: ["2", "", ""] },
+      { attacker: water.name, damage: ["", "2", "1/2"] },
+    ]);
   });
 });
