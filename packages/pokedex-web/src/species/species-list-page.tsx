@@ -1,15 +1,17 @@
 import {
   useNavigate,
+  ZAvatar,
+  ZCard,
   ZGridView,
   ZPagination,
   ZSearch,
 } from "@zthun/fashion-boutique";
 import { ZSizeFixed } from "@zthun/fashion-tailor";
-import { cssJoinDefined } from "@zthun/helpful-fn";
 import { ZDataRequestBuilder } from "@zthun/helpful-query";
 import type { IZSpecies } from "@zthun/pokedex";
 import { useState } from "react";
 
+import { ZPokedexiiRoutePokemon } from "../app/route.mjs";
 import { ZSpeciesCard } from "./species-card.js";
 import { useSpeciesService } from "./species-service.mjs";
 
@@ -29,30 +31,38 @@ export function ZSpeciesListPage() {
   }
 
   return (
-    <ZGridView
-      className={cssJoinDefined("ZSpeciesListPage-root")}
-      dataSource={service}
-      renderItem={renderSpecies}
-      value={template}
-      heading={
-        <ZSearch value={template} onValueChange={setTemplate} name="search" />
-      }
-      footer={
-        <ZPagination
-          dataSource={service}
-          value={template}
-          onValueChange={setTemplate}
-        />
-      }
-      GridProps={{
-        gap: ZSizeFixed.Small,
-        columns: {
-          xl: "1fr 1fr 1fr 1fr",
-          lg: "1fr 1fr 1fr",
-          md: "1fr 1fr",
-          sm: "1fr",
-        },
+    <ZCard
+      className="ZSpeciesListPage-root"
+      TitleProps={{
+        avatar: <ZAvatar value={ZPokedexiiRoutePokemon.avatar} />,
+        heading: ZPokedexiiRoutePokemon.name,
+        subHeading: ZPokedexiiRoutePokemon.description,
       }}
-    />
+    >
+      <ZGridView
+        dataSource={service}
+        renderItem={renderSpecies}
+        value={template}
+        heading={
+          <ZSearch value={template} onValueChange={setTemplate} name="search" />
+        }
+        footer={
+          <ZPagination
+            dataSource={service}
+            value={template}
+            onValueChange={setTemplate}
+          />
+        }
+        GridProps={{
+          gap: ZSizeFixed.Small,
+          columns: {
+            xl: "1fr 1fr 1fr 1fr",
+            lg: "1fr 1fr 1fr",
+            md: "1fr 1fr",
+            sm: "1fr",
+          },
+        }}
+      />
+    </ZCard>
   );
 }

@@ -30,7 +30,7 @@ export class ZPokemonListPageComponentModel extends ZCircusComponentModel {
    *        The root grid view.
    */
   public grid(): Promise<ZGridViewComponentModel> {
-    return Promise.resolve(new ZGridViewComponentModel(this.driver));
+    return ZCircusBy.first(this.driver, ZGridViewComponentModel);
   }
 
   /**
