@@ -4,7 +4,7 @@ import {
   ZTextComponentModel,
 } from "@zthun/fashion-boutique";
 
-import { ZSpeciesCardComponentModel } from "./species-card.cm.mjs";
+import { ZSpeciesTileComponentModel } from "./species-tile.cm.mjs";
 
 /**
  * Represents the component model for the pokedex list page.
@@ -33,28 +33,15 @@ export class ZPokemonListPageComponentModel extends ZCircusComponentModel {
     return ZCircusBy.first(this.driver, ZGridViewComponentModel);
   }
 
-  /**
-   * Returns all cards on the current page.
-   *
-   * @returns
-   *        The cards on the current page.
-   */
-  public async cards(): Promise<ZSpeciesCardComponentModel[]> {
+  /** Returns all species tiles on the current page. */
+  public async tiles(): Promise<ZSpeciesTileComponentModel[]> {
     const grid = await this.grid();
-    return ZCircusBy.all(grid.driver, ZSpeciesCardComponentModel);
+    return ZCircusBy.all(grid.driver, ZSpeciesTileComponentModel);
   }
 
-  /**
-   * Returns a specific card for a named pokemon.
-   *
-   * @param name -
-   *        The name of the card to retrieve.
-   *
-   * @returns
-   *        The card that represents the current pokemon.
-   */
-  public async card(name: string): Promise<ZSpeciesCardComponentModel | null> {
+  /** Finds the tile for a named species. */
+  public async tile(name: string): Promise<ZSpeciesTileComponentModel | null> {
     const grid = await this.grid();
-    return ZCircusBy.optional(grid.driver, ZSpeciesCardComponentModel, name);
+    return ZCircusBy.optional(grid.driver, ZSpeciesTileComponentModel, name);
   }
 }

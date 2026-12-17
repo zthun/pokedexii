@@ -12,8 +12,8 @@ import type { IZSpecies } from "@zthun/pokedex";
 import { useState } from "react";
 
 import { ZPokedexiiRoutePokemon } from "../app/route.mjs";
-import { ZSpeciesCard } from "./species-card.js";
 import { useSpeciesService } from "./species-service.mjs";
+import { ZSpeciesTile } from "./species-tile.js";
 
 /** Renders the searchable, paginated species list. */
 export function ZSpeciesListPage() {
@@ -24,9 +24,12 @@ export function ZSpeciesListPage() {
   );
 
   function renderSpecies(species: IZSpecies) {
-    const handleClick = () => navigate(`/pokemon/${species.name}`);
     return (
-      <ZSpeciesCard key={species.id} species={species} onClick={handleClick} />
+      <ZSpeciesTile
+        key={species.id}
+        species={species}
+        onActivate={() => navigate(`/pokemon/${species.name}`)}
+      />
     );
   }
 

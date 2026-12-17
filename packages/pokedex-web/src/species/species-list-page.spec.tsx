@@ -1,4 +1,4 @@
-import { ZCircusBy } from "@zthun/cirque";
+import { ZCircusBy, ZCircusDestroy } from "@zthun/cirque";
 import { ZCircusSetupRenderer } from "@zthun/cirque-du-react";
 import { ZTestRouter } from "@zthun/fashion-boutique";
 import {
@@ -13,7 +13,7 @@ import { ZPokemonBuilder, ZSpeciesBuilder } from "@zthun/pokedex";
 import type { MemoryHistory } from "history";
 import { createMemoryHistory } from "history";
 import type { Mocked } from "vitest";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mock } from "vitest-mock-extended";
 
 import { ZPokemonServiceContext } from "../pokemon/pokemon-service.mjs";
@@ -31,6 +31,9 @@ describe("ZSpeciesListPage", () => {
   let pikachu: IZSpecies;
   let species: IZSpecies[];
   let history: MemoryHistory;
+  let renderer: ZCircusSetupRenderer;
+
+  afterEach(() => ZCircusDestroy.sequential(renderer));
 
   async function createTestTarget() {
     const element = (
@@ -42,7 +45,8 @@ describe("ZSpeciesListPage", () => {
         </ZPokemonServiceContext>
       </ZTestRouter>
     );
-    const driver = await new ZCircusSetupRenderer(element).setup();
+    renderer = new ZCircusSetupRenderer(element);
+    const driver = await renderer.setup();
     const target = await ZCircusBy.first(
       driver,
       ZPokemonListPageComponentModel,
@@ -109,21 +113,25 @@ describe("ZSpeciesListPage", () => {
   it("should render the list of species on the first page", async () => {
     // Arrange.
     const target = await createTestTarget();
+
     // Act.
-    const actual = await target.cards();
+    const actual = await target.tiles();
+
     // Assert.
     expect(actual.length).toEqual(species.length);
   });
 
-  it("should render named cards by the species page list", async () => {
+  it("should render named species tiles", async () => {
     // Arrange.
     const target = await createTestTarget();
     const expected = species.map((p) => p.name);
     expected.sort();
+
     // Act.
-    const cards = await target.cards();
-    const actual = await Promise.all(cards.map((c) => c.name()));
+    const tiles = await target.tiles();
+    const actual = await Promise.all(tiles.map((tile) => tile.name()));
     actual.sort();
+
     // Assert.
     expect(actual).toEqual(expected);
   });
@@ -132,10 +140,12 @@ describe("ZSpeciesListPage", () => {
     // Arrange.
     const expected = new ZPokemonBuilder().charmander().build().types;
     const target = await createTestTarget();
-    const card = await target.card(charmander.name);
+    const tile = await target.tile(charmander.name);
+
     // Act
-    const badges = await card!.types();
+    const badges = await tile!.types();
     const actual = await Promise.all(badges.map((b) => b.type()));
+
     // Assert
     expect(actual).toEqual(expected);
   });
@@ -147,22 +157,23 @@ describe("ZSpeciesListPage", () => {
 
     // Act.
     await search?.keyboard(pikachu.name);
-    const cards = await target.cards();
-    const actual = await target.card(pikachu.name);
+    const tiles = await target.tiles();
+    const actual = await target.tile(pikachu.name);
+
     // Assert.
-    expect(cards.length).toEqual(1);
+    expect(tiles.length).toEqual(1);
     expect(actual).toBeTruthy();
   });
 
   it("should navigate to the details page of a species when the navigation is clicked", async () => {
     // Arrange.
     const target = await createTestTarget();
-    const card = await target.card(charmander.name);
-    const view = await card?.view();
-    // Act.
+    const tile = await target.tile(charmander.name);
 
-    await view?.click();
+    // Act.
+    await tile?.click();
     const actual = history.location.pathname;
+
     // Assert.
     expect(actual).toEqual(`/pokemon/${charmander.name}`);
   });
