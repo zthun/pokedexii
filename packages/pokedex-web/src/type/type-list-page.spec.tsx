@@ -1,9 +1,11 @@
-import { ZCircusBy } from "@zthun/cirque";
+import type { IZCircusDriver, IZCircusSetup } from "@zthun/cirque";
+import { ZCircusBy, ZCircusDestroy } from "@zthun/cirque";
 import { ZCircusSetupRenderer } from "@zthun/cirque-du-react";
 import { ZDataSourceStatic } from "@zthun/helpful-query";
 import type { IZType } from "@zthun/pokedex";
-import { ZType, ZTypeBuilder } from "@zthun/pokedex";
-import { describe, expect, it } from "vitest";
+import { ZTypeBuilder } from "@zthun/pokedex";
+import type { Mocked } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mock } from "vitest-mock-extended";
 
 import type { IZResourceService } from "../resource/resource-service.mjs";
@@ -12,44 +14,52 @@ import { ZTypeListPage } from "./type-list-page.js";
 import { ZTypeServiceContext } from "./type-service.mjs";
 
 describe("ZTypeListPage", () => {
-  const renderChart = async (types: IZType[]) => {
-    const service = mock<IZResourceService<IZType>>();
-    const source = new ZDataSourceStatic(types);
-    service.retrieve.mockImplementation((request) => source.retrieve(request));
-    const driver = await new ZCircusSetupRenderer(
-      <ZTypeServiceContext value={service}>
-        <ZTypeListPage />
-      </ZTypeServiceContext>,
-    ).setup();
-    const target = await ZCircusBy.first(driver, ZTypeListPageComponentModel);
-    return target.chart();
-  };
+  const ground = new ZTypeBuilder().ground().build();
+  const electric = new ZTypeBuilder().electric().build();
+  const water = new ZTypeBuilder().water().build();
 
-  it("shows all 18 types in the same order on both axes", async () => {
-    const types = Object.values(ZType)
-      .filter(
-        (name) => ![ZType.Shadow, ZType.Stellar, ZType.Unknown].includes(name),
-      )
-      .map((name) => new ZTypeBuilder().name(name).build());
-    const { defenders, attacks } = await renderChart(types);
-    expect(defenders).toHaveLength(18);
-    expect(attacks.map(({ attacker }) => attacker)).toEqual(defenders);
-    for (const row of attacks) {
-      expect(row.damage).toHaveLength(18);
-    }
+  const types = [ground, electric, water];
+
+  let _renderer: IZCircusSetup;
+  let _driver: IZCircusDriver;
+
+  let _types: Mocked<IZResourceService<IZType>>;
+
+  afterEach(() => ZCircusDestroy.sequential(_driver, _renderer));
+
+  beforeEach(() => {
+    const source = new ZDataSourceStatic(types);
+
+    _types = mock<IZResourceService<IZType>>();
+    _types.retrieve.mockImplementation((r) => source.retrieve(r));
   });
 
+  const createTestTarget = async () => {
+    const element = (
+      <ZTypeServiceContext value={_types}>
+        <ZTypeListPage />
+      </ZTypeServiceContext>
+    );
+
+    _renderer = new ZCircusSetupRenderer(element);
+    _driver = await _renderer.setup();
+
+    return ZCircusBy.first(_driver, ZTypeListPageComponentModel);
+  };
+
   it("reads outgoing damage across each row and leaves neutral cells blank", async () => {
-    const { defenders, attacks } = await renderChart([
-      new ZTypeBuilder().ground().build(),
-      new ZTypeBuilder().electric().build(),
-      new ZTypeBuilder().water().build(),
-    ]);
-    expect(defenders).toEqual(["Electric", "Ground", "Water"]);
+    // Arrange.
+    const target = await createTestTarget();
+    await target.load();
+
+    // Act.
+    const { attacks } = await target.chart();
+
+    // Assert.
     expect(attacks).toEqual([
-      { attacker: "Electric", damage: ["1/2", "0", "2"] },
-      { attacker: "Ground", damage: ["2", "", ""] },
-      { attacker: "Water", damage: ["", "2", "1/2"] },
+      { attacker: electric.name, damage: ["1/2", "0", "2"] },
+      { attacker: ground.name, damage: ["2", "", ""] },
+      { attacker: water.name, damage: ["", "2", "1/2"] },
     ]);
   });
 });

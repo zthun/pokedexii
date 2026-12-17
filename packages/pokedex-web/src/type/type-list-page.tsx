@@ -1,10 +1,16 @@
-import { useCss, useFashionTheme, ZAvatar } from "@zthun/fashion-boutique";
+import {
+  useCss,
+  useFashionTheme,
+  ZAvatar,
+  ZImage,
+} from "@zthun/fashion-boutique";
+import { ZSizeFixed } from "@zthun/fashion-tailor";
 import { ZColorPicker } from "@zthun/fashion-theme";
 import { css } from "@zthun/helpful-fn";
 import { ZDataRequestBuilder } from "@zthun/helpful-query";
 import { useAsyncState } from "@zthun/helpful-react";
 import type { IZType, ZType } from "@zthun/pokedex";
-import { sortBy, startCase } from "lodash-es";
+import { sortBy } from "lodash-es";
 
 import { ZPokedexiiRouteTypes } from "../app/route.mjs";
 import { ZResourceCard } from "../resource/resource-card.js";
@@ -16,12 +22,15 @@ function damage(attacker: IZType, defender: ZType) {
   if (attacker.noDamageTo.includes(defender)) {
     return "0";
   }
+
   if (attacker.halfDamageTo.includes(defender)) {
     return "1/2";
   }
+
   if (attacker.doubleDamageTo.includes(defender)) {
     return "2";
   }
+
   return "";
 }
 
@@ -34,11 +43,9 @@ export function ZTypeListPage() {
   const chart = useCss(css`
     & {
       overflow: auto;
-      max-height: 75vh;
     }
 
     table {
-      width: 100%;
       border-spacing: 0;
       text-align: center;
       font-variant-numeric: tabular-nums;
@@ -46,16 +53,15 @@ export function ZTypeListPage() {
 
     th,
     td {
-      height: 2rem;
       padding: 0.125rem 0.375rem;
-      border-right: 1px solid ${border};
-      border-bottom: 1px solid ${border};
+      border-right: 0.0625rem solid ${border};
+      border-bottom: 0.0625rem solid ${border};
+      vertical-align: middle;
     }
 
     th {
       position: sticky;
       background: ${background};
-      font-size: 0.875rem;
       white-space: nowrap;
     }
 
@@ -67,7 +73,7 @@ export function ZTypeListPage() {
 
     th:first-child {
       left: 0;
-      text-align: left;
+      text-align: center;
       border-left: 1px solid ${border};
     }
 
@@ -75,6 +81,15 @@ export function ZTypeListPage() {
       z-index: 2;
     }
   `);
+
+  const renderTypeIcon = (type: IZType) => {
+    const name = type.name.toLowerCase();
+    const path = `/images/types/${name}.png`;
+
+    return (
+      <ZImage width={ZSizeFixed.Small} height={ZSizeFixed.Small} src={path} />
+    );
+  };
 
   return (
     <ZResourceCard
@@ -96,20 +111,22 @@ export function ZTypeListPage() {
               <thead>
                 <tr>
                   <th>
-                    Defense →<br />
-                    Attack ↓
+                    Def →<br />
+                    Atk ↓
                   </th>
-                  {ordered.map(({ name }) => (
-                    <th key={name} scope="col">
-                      {startCase(name)}
+                  {ordered.map((type) => (
+                    <th key={type.id} scope="col" data-defender={type.name}>
+                      {renderTypeIcon(type)}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {ordered.map((attacker) => (
-                  <tr key={attacker.name}>
-                    <th scope="row">{startCase(attacker.name)}</th>
+                  <tr key={attacker.id}>
+                    <th scope="row" data-attacker={attacker.name}>
+                      {renderTypeIcon(attacker)}
+                    </th>
                     {ordered.map(({ name }) => (
                       <td key={name}>{damage(attacker, name)}</td>
                     ))}
