@@ -3,6 +3,7 @@ import {
   useFashionTheme,
   ZAvatar,
   ZImage,
+  ZStack,
 } from "@zthun/fashion-boutique";
 import { ZSizeFixed } from "@zthun/fashion-tailor";
 import { ZColorPicker } from "@zthun/fashion-theme";
@@ -10,7 +11,7 @@ import { css } from "@zthun/helpful-fn";
 import { ZDataRequestBuilder } from "@zthun/helpful-query";
 import { useAsyncState } from "@zthun/helpful-react";
 import type { IZType, ZType } from "@zthun/pokedex";
-import { sortBy } from "lodash-es";
+import { sortBy, startCase } from "lodash-es";
 
 import { ZPokedexiiRouteTypes } from "../app/route.mjs";
 import { ZResourceCard } from "../resource/resource-card.js";
@@ -38,8 +39,9 @@ function damage(attacker: IZType, defender: ZType) {
 export function ZTypeListPage() {
   const service = useTypeService();
   const [types] = useAsyncState(() => service.retrieve(TypeRequest), [service]);
-  const { surface } = useFashionTheme();
-  const { background, border } = new ZColorPicker(surface).idle;
+  const { body: fashion } = useFashionTheme();
+  const { background, border } = new ZColorPicker(fashion).idle;
+
   const chart = useCss(css`
     & {
       overflow: auto;
@@ -48,7 +50,6 @@ export function ZTypeListPage() {
     table {
       border-spacing: 0;
       text-align: center;
-      font-variant-numeric: tabular-nums;
     }
 
     th,
@@ -105,8 +106,9 @@ export function ZTypeListPage() {
     >
       {([records]) => {
         const ordered = sortBy(records, "name");
+
         return (
-          <div className={chart}>
+          <ZStack className={chart}>
             <table aria-label="Type effectiveness">
               <thead>
                 <tr>
@@ -114,9 +116,14 @@ export function ZTypeListPage() {
                     Def →<br />
                     Atk ↓
                   </th>
-                  {ordered.map((type) => (
-                    <th key={type.id} scope="col" data-defender={type.name}>
-                      {renderTypeIcon(type)}
+                  {ordered.map((defender) => (
+                    <th
+                      key={defender.id}
+                      scope="col"
+                      data-defender={defender.name}
+                      title={startCase(defender.name)}
+                    >
+                      {renderTypeIcon(defender)}
                     </th>
                   ))}
                 </tr>
@@ -124,7 +131,11 @@ export function ZTypeListPage() {
               <tbody>
                 {ordered.map((attacker) => (
                   <tr key={attacker.id}>
-                    <th scope="row" data-attacker={attacker.name}>
+                    <th
+                      scope="row"
+                      data-attacker={attacker.name}
+                      title={startCase(attacker.name)}
+                    >
                       {renderTypeIcon(attacker)}
                     </th>
                     {ordered.map(({ name }) => (
@@ -134,7 +145,7 @@ export function ZTypeListPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ZStack>
         );
       }}
     </ZResourceCard>
