@@ -2,7 +2,7 @@ import {
   useCss,
   useFashionDevice,
   useFashionTailor,
-  ZIconFontAwesome,
+  ZImage,
 } from "@zthun/fashion-boutique";
 import { ZSizeFixed } from "@zthun/fashion-tailor";
 import { css, cssJoinDefined } from "@zthun/helpful-fn";
@@ -54,7 +54,12 @@ export function ZEvolutionChainCard(props: IZEvolutionResourceCard) {
         TitleProps: {
           heading: "Evolution",
           subHeading: `Growth Path ${evolutionName}`,
-          avatar: <ZIconFontAwesome name="globe" width={ZSizeFixed.Small} />,
+          avatar: (
+            <ZImage
+              src="/images/mechanics/evolution.png"
+              width={ZSizeFixed.Medium}
+            />
+          ),
         },
       }}
       resource={evolution}

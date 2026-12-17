@@ -1,7 +1,7 @@
 import {
   ZChartProgress,
   ZDataPointBuilder,
-  ZIconFontAwesome,
+  ZImage,
   ZStack,
 } from "@zthun/fashion-boutique";
 import { ZSizeFixed } from "@zthun/fashion-tailor";
@@ -97,7 +97,12 @@ export function ZPokemonStatsCard(props: IZPokemonResourceCard) {
         TitleProps: {
           heading: "Stats",
           subHeading: `Max base value is ${ZPokemonMaxBaseStat}`,
-          avatar: <ZIconFontAwesome name="star" width={ZSizeFixed.Small} />,
+          avatar: (
+            <ZImage
+              src="/images/mechanics/stats.png"
+              width={ZSizeFixed.Medium}
+            />
+          ),
         },
       }}
       resource={pokemon}
