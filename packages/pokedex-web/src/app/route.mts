@@ -10,7 +10,7 @@ export const ZPokedexiiRoutePokemon = new ZRouteBuilder()
 export const ZPokedexiiRouteTypes = new ZRouteBuilder()
   .path("/types")
   .avatar(new ZAvatarImageBuilder().src("/images/site-map/types.png").build())
-  .description("Type matchup grid")
+  .description("Type matchups")
   .name("Types")
   .build();
 
