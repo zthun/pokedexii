@@ -1,33 +1,25 @@
-import { ZCircusBy, ZCircusComponentModel } from "@zthun/cirque";
-import { ZGridViewComponentModel } from "@zthun/fashion-boutique";
-import type { ZType } from "@zthun/pokedex";
+import { ZCircusComponentModel } from "@zthun/cirque";
 
-import { ZTypeCardComponentModel } from "./type-card.cm.mjs";
+import { ZResourceCardComponentModel } from "../resource/resource-card.cm.mjs";
 
-/** Provides test access to the type list page. */
+/** Provides test access to the type effectiveness chart. */
 export class ZTypeListPageComponentModel extends ZCircusComponentModel {
-  /** The CSS selector for the root of the type list page. */
   public static readonly Selector = ".ZTypeListPage-root";
 
-  /** Finds the grid inside the page card. */
-  public grid(): Promise<ZGridViewComponentModel> {
-    return ZCircusBy.first(this.driver, ZGridViewComponentModel);
-  }
-
-  /** Finds the rendered type cards. */
-  public async cards(): Promise<ZTypeCardComponentModel[]> {
-    return ZCircusBy.all(this.driver, ZTypeCardComponentModel);
-  }
-
-  /**
-   * Finds the card for the given type.
-   *
-   * @param type -
-   *        The type to look up.
-   * @returns
-   *        The matching card, or null if absent.
-   */
-  public async card(type: ZType): Promise<ZTypeCardComponentModel | null> {
-    return ZCircusBy.optional(this.driver, ZTypeCardComponentModel, type);
+  public async chart() {
+    await new ZResourceCardComponentModel(this.driver).load();
+    const columns = await this.driver.query("thead th[scope=col]");
+    const rows = await this.driver.query("tbody tr");
+    return {
+      defenders: await Promise.all(columns.map((column) => column.text())),
+      attacks: await Promise.all(
+        rows.map(async (row) => ({
+          attacker: await (await row.select("th")).text(),
+          damage: await Promise.all(
+            (await row.query("td")).map((cell) => cell.text()),
+          ),
+        })),
+      ),
+    };
   }
 }
