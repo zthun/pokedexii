@@ -39,8 +39,11 @@ function damage(attacker: IZType, defender: ZType) {
 export function ZTypeListPage() {
   const service = useTypeService();
   const [types] = useAsyncState(() => service.retrieve(TypeRequest), [service]);
-  const { body: fashion } = useFashionTheme();
-  const { background, border } = new ZColorPicker(fashion).idle;
+  const theme = useFashionTheme();
+  const { background, border } = new ZColorPicker(theme.body).idle;
+  const success = new ZColorPicker(theme.success).idle;
+  const warning = new ZColorPicker(theme.warning).idle;
+  const error = new ZColorPicker(theme.error).idle;
 
   const chart = useCss(css`
     & {
@@ -58,6 +61,21 @@ export function ZTypeListPage() {
       border-right: 0.0625rem solid ${border};
       border-bottom: 0.0625rem solid ${border};
       vertical-align: middle;
+    }
+
+    td[data-damage="2"] {
+      background: ${success.background};
+      color: ${success.contrast};
+    }
+
+    td[data-damage="1/2"] {
+      background: ${warning.background};
+      color: ${warning.contrast};
+    }
+
+    td[data-damage="0"] {
+      background: ${error.background};
+      color: ${error.contrast};
     }
 
     th {
@@ -82,15 +100,6 @@ export function ZTypeListPage() {
       z-index: 2;
     }
   `);
-
-  const renderTypeIcon = (type: IZType) => {
-    const name = type.name.toLowerCase();
-    const path = `/images/types/${name}.png`;
-
-    return (
-      <ZImage width={ZSizeFixed.Small} height={ZSizeFixed.Small} src={path} />
-    );
-  };
 
   return (
     <ZResourceCard
@@ -123,7 +132,11 @@ export function ZTypeListPage() {
                       data-defender={defender.name}
                       title={startCase(defender.name)}
                     >
-                      {renderTypeIcon(defender)}
+                      <ZImage
+                        width={ZSizeFixed.Small}
+                        height={ZSizeFixed.Small}
+                        src={defender.artwork}
+                      />
                     </th>
                   ))}
                 </tr>
@@ -136,11 +149,20 @@ export function ZTypeListPage() {
                       data-attacker={attacker.name}
                       title={startCase(attacker.name)}
                     >
-                      {renderTypeIcon(attacker)}
+                      <ZImage
+                        width={ZSizeFixed.Small}
+                        height={ZSizeFixed.Small}
+                        src={attacker.artwork}
+                      />
                     </th>
-                    {ordered.map(({ name }) => (
-                      <td key={name}>{damage(attacker, name)}</td>
-                    ))}
+                    {ordered.map(({ name }) => {
+                      const modifier = damage(attacker, name);
+                      return (
+                        <td key={name} data-damage={modifier}>
+                          {modifier}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
               </tbody>
