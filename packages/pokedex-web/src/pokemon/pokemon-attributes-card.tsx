@@ -2,7 +2,7 @@ import {
   useFashionTheme,
   ZBox,
   ZCaption,
-  ZIconFontAwesome,
+  ZImage,
   ZLabeled,
   ZStack,
 } from "@zthun/fashion-boutique";
@@ -128,7 +128,12 @@ export function ZPokemonAttributesCard(props: IZPokemonResourceCard) {
         TitleProps: {
           heading: "Attributes",
           subHeading: "Physical Aspects",
-          avatar: <ZIconFontAwesome name="dumbbell" width={ZSizeFixed.Small} />,
+          avatar: (
+            <ZImage
+              src="/images/mechanics/attribute.png"
+              width={ZSizeFixed.Medium}
+            />
+          ),
         },
       }}
       resource={pokemon}
