@@ -17,7 +17,12 @@ export interface IZResource {
   slug: string;
 
   /**
-   * The resource name.
+   * The localized name of the resource.
    */
   name?: IZLocalizedString;
+
+  /**
+   * The localized description of the resource, if any.
+   */
+  description?: IZLocalizedString;
 }
