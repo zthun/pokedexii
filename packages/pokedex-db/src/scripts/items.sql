@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS pokedex_items;

@@ -1,0 +1,19 @@
+import { describe, expect, it } from "vitest";
+
+import { ZDatabasePokedexii } from "./database-pokedexii.mjs";
+
+describe("ZDatabasePokedexii", () => {
+  const createTestTarget = () => ZDatabasePokedexii.create();
+
+  it.each(["item_categories", "items"])("should populate %s", async (table) => {
+    // Arrange.
+    const target = await createTestTarget();
+    const sql = `SELECT * FROM pokedex_${table}`;
+
+    // Act.
+    const actual = await target.query(sql);
+
+    // Assert.
+    expect(actual.length).toBeGreaterThan(0);
+  });
+});

@@ -4273,6 +4273,7 @@ __metadata:
     "@zthun/janitor-vite": "npm:^21.2.10"
     typescript: "npm:^6.0.3"
     vite: "npm:^8.4.4"
+    vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
 
