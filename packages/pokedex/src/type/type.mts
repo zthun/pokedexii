@@ -30,7 +30,7 @@ export enum ZType {
 /**
  * A Pokémon type and its offensive and defensive damage relations.
  */
-export interface IZType extends IZResource<ZType> {
+export interface IZType extends IZResource {
   /**
    * Attacking types that deal double damage to this type.
    */
