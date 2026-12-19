@@ -1,21 +1,23 @@
+import type { IZLocalizedString } from "./localized-string.mjs";
+
 /**
  * Identifies a Pokedex resource by its numeric ID and name.
- *
- * @typeParam N -
- *        The allowed names for the resource.
- * @typeParam I -
- *        The allowed numeric IDs for the resource.
  */
-export interface IZResource<
-  N extends string = string,
-  I extends number = number,
-> {
+export interface IZResource {
   /**
    * The numeric identifier within the resource collection.
    */
-  id: I;
+  id: number;
+
   /**
    * The resource slug, such as `bulbasaur`.
+   *
+   * This is also unique within a collection.
    */
-  slug: N;
+  slug: string;
+
+  /**
+   * The resource name.
+   */
+  name?: IZLocalizedString;
 }

@@ -33,7 +33,7 @@ export enum ZStatRelationship {
 /**
  * One evolution action and its additional requirements.
  */
-export interface IZEvolutionTrigger extends IZResource<ZEvolutionTrigger> {
+export interface IZEvolutionTrigger extends IZResource {
   /**
    * The minimum affection required.
    */
