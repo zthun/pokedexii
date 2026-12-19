@@ -33,7 +33,7 @@ describe("ZSpeciesVarietiesCard", () => {
       <ZSpeciesServiceContext value={speciesService}>
         <ZPokemonServiceContext value={pokemonService}>
           <ZSpeciesVarietiesCard
-            speciesName={charizard$.name}
+            speciesName={charizard$.slug}
             value={value}
             onValueChange={onValueChange}
           />
@@ -85,7 +85,7 @@ describe("ZSpeciesVarietiesCard", () => {
     pokemonService = mock<IZResourceService<IZPokemon>>();
     pokemonService.get.mockImplementation(async (n) => {
       const filter = new ZFilterBinaryBuilder()
-        .subject("name")
+        .subject("slug")
         .equal()
         .value(n)
         .build();
@@ -101,7 +101,7 @@ describe("ZSpeciesVarietiesCard", () => {
     // Act.
     const actual = await target.species();
     // Assert.
-    expect(actual).toEqual(charizard$.name);
+    expect(actual).toEqual(charizard$.slug);
   });
 
   describe("Variety", () => {
@@ -121,7 +121,7 @@ describe("ZSpeciesVarietiesCard", () => {
       // Act.
       const actual = await target.variety();
       // Assert.
-      expect(actual).toEqual(charizardGmax.name);
+      expect(actual).toEqual(charizardGmax.slug);
     });
 
     it("should disable the previous button on the first variety", async () => {
@@ -155,7 +155,7 @@ describe("ZSpeciesVarietiesCard", () => {
       await target.asResourceCard().load();
       const actual = await target.variety();
       // Assert.
-      expect(actual).toEqual(charizardMegaX.name);
+      expect(actual).toEqual(charizardMegaX.slug);
     });
 
     it("should raise the onValueChange event when next is clicked", async () => {
@@ -181,7 +181,7 @@ describe("ZSpeciesVarietiesCard", () => {
       await target.asResourceCard().load();
       const actual = await target.variety();
       // Assert.
-      expect(actual).toEqual(charizardMegaX.name);
+      expect(actual).toEqual(charizardMegaX.slug);
     });
 
     it("should raise the onValueChange event when previous is clicked", async () => {

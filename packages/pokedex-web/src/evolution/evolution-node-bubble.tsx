@@ -42,7 +42,7 @@ export function ZEvolutionNodeBubble(props: IZEvolutionNodeBubble) {
   const { evolution } = usePokemonTheme();
 
   const handleClick = isStateLoaded(species)
-    ? navigate.bind(null, `/pokemon/${species.name}`)
+    ? navigate.bind(null, `/pokemon/${species.slug}`)
     : undefined;
 
   const renderAvatar = () => {
@@ -70,10 +70,10 @@ export function ZEvolutionNodeBubble(props: IZEvolutionNodeBubble) {
     }
 
     if (isStateErrored(species)) {
-      return startCase(new ZSpeciesBuilder().build().name);
+      return startCase(new ZSpeciesBuilder().build().slug);
     }
 
-    return startCase(species.name);
+    return startCase(species.slug);
   };
 
   const _className = useCss(css`
@@ -86,7 +86,7 @@ export function ZEvolutionNodeBubble(props: IZEvolutionNodeBubble) {
   return (
     <div
       className={cssJoinDefined("ZEvolutionNodeBubble-root", _className)}
-      data-species={asStateData(species)?.name}
+      data-species={asStateData(species)?.slug}
     >
       <ZBubble
         className={cssJoinDefined("ZEvolutionNodeBubble-avatar")}

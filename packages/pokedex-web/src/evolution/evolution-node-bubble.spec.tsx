@@ -55,7 +55,7 @@ describe("ZEvolutionNodeBubble", () => {
       // Arrange.
       speciesService.get.mockRejectedValue(new Error("Game Over"));
       const target = await createTestTarget();
-      const expected = startCase(new ZSpeciesBuilder().build().name);
+      const expected = startCase(new ZSpeciesBuilder().build().slug);
 
       // Act.
       const actual = await target.name();
@@ -74,12 +74,12 @@ describe("ZEvolutionNodeBubble", () => {
       const actual = await target.name();
 
       // Assert.
-      expect(actual).toEqual(startCase(gardevoir$.name));
+      expect(actual).toEqual(startCase(gardevoir$.slug));
     });
 
     it("click should navigate you to the selected species", async () => {
       // Arrange.
-      const expected = `/pokemon/${gardevoir$.name}`;
+      const expected = `/pokemon/${gardevoir$.slug}`;
       const target = await createTestTarget();
       const bubble = await target.bubble();
 

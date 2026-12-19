@@ -16,12 +16,12 @@ export function ZSpeciesTile({ species, onActivate }: IZSpeciesTile) {
   return (
     <ZTile
       className="ZSpeciesTile-root"
-      name={species.name}
+      name={species.slug}
       onActivate={onActivate}
     >
       <ZStack gap={ZSizeFixed.Small}>
         <ZContentTitle
-          heading={startCase(species.name)}
+          heading={startCase(species.slug)}
           subHeading={`#${padStart(String(species.id), 4, "0")}`}
         />
         <ZStack align={{ items: "center" }}>
@@ -30,7 +30,7 @@ export function ZSpeciesTile({ species, onActivate }: IZSpeciesTile) {
             width={ZSizeFixed.ExtraLarge}
             height={ZSizeFixed.ExtraLarge}
             fit="scale-down"
-            name={species.name}
+            name={species.slug}
           />
         </ZStack>
         <ZTypeBadges types={species.types} />

@@ -19,7 +19,7 @@ describe("ZPokemonStatsCard", () => {
   const createTestTarget = async () => {
     const element = (
       <ZPokemonServiceContext value={pokemonService}>
-        <ZPokemonStatsCard pokemonName={charizard.name} />
+        <ZPokemonStatsCard pokemonName={charizard.slug} />
       </ZPokemonServiceContext>
     );
 
@@ -45,7 +45,7 @@ describe("ZPokemonStatsCard", () => {
     // Act.
     const actual = await target.pokemon();
     // Assert.
-    expect(actual).toEqual(charizard.name);
+    expect(actual).toEqual(charizard.slug);
   });
 
   describe("Stats", () => {

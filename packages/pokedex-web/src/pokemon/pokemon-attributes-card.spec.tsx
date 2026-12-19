@@ -18,7 +18,7 @@ describe("ZPokemonAttributesCard", () => {
   const createTestTarget = async () => {
     const element = (
       <ZPokemonServiceContext value={pokemonService}>
-        <ZPokemonAttributesCard pokemonName={charizard.name} />
+        <ZPokemonAttributesCard pokemonName={charizard.slug} />
       </ZPokemonServiceContext>
     );
     const driver = await new ZCircusSetupRenderer(element).setup();
@@ -43,7 +43,7 @@ describe("ZPokemonAttributesCard", () => {
     // Act.
     const actual = await target.pokemon();
     // Assert.
-    expect(actual).toEqual(charizard.name);
+    expect(actual).toEqual(charizard.slug);
   });
 
   describe("Attributes", () => {

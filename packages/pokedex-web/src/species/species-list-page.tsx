@@ -28,7 +28,7 @@ export function ZSpeciesListPage() {
       <ZSpeciesTile
         key={species.id}
         species={species}
-        onActivate={() => navigate(`/pokemon/${species.name}`)}
+        onActivate={() => navigate(`/pokemon/${species.slug}`)}
       />
     );
   }

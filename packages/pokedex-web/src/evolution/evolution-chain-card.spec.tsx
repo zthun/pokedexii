@@ -38,7 +38,7 @@ describe("ZEvolutionChainCard", () => {
         <ZEvolutionServiceContext value={evolutionService}>
           <ZTestRouter navigator={history} location={history.location}>
             <ZEvolutionChainCard
-              evolutionName={evolution.name}
+              evolutionName={evolution.slug}
             ></ZEvolutionChainCard>
             ;
           </ZTestRouter>
@@ -76,7 +76,7 @@ describe("ZEvolutionChainCard", () => {
     speciesService = mock<IZResourceService<IZSpecies>>();
     speciesService.get.mockImplementation(async (name) => {
       const filter = new ZFilterBinaryBuilder()
-        .subject("name")
+        .subject("slug")
         .equal()
         .value(name)
         .build();
@@ -106,7 +106,7 @@ describe("ZEvolutionChainCard", () => {
       await current.load();
       const actual = await current.species();
       // Assert
-      expect(actual).toEqual(gardevoir$.name);
+      expect(actual).toEqual(gardevoir$.slug);
     });
 
     it("should navigate between evolution options", async () => {
@@ -121,7 +121,7 @@ describe("ZEvolutionChainCard", () => {
       await current.load();
       const actual = await current.species();
       // Assert.
-      expect(actual).toEqual(gallade$.name);
+      expect(actual).toEqual(gallade$.slug);
     });
   });
 });

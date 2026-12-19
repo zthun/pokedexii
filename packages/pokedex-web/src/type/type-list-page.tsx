@@ -114,7 +114,7 @@ export function ZTypeListPage() {
       }}
     >
       {([records]) => {
-        const ordered = sortBy(records, "name");
+        const ordered = sortBy(records, "slug");
 
         return (
           <ZStack className={chart}>
@@ -129,8 +129,8 @@ export function ZTypeListPage() {
                     <th
                       key={defender.id}
                       scope="col"
-                      data-defender={defender.name}
-                      title={startCase(defender.name)}
+                      data-defender={defender.slug}
+                      title={startCase(defender.slug)}
                     >
                       <ZImage
                         width={ZSizeFixed.Small}
@@ -146,8 +146,8 @@ export function ZTypeListPage() {
                   <tr key={attacker.id}>
                     <th
                       scope="row"
-                      data-attacker={attacker.name}
-                      title={startCase(attacker.name)}
+                      data-attacker={attacker.slug}
+                      title={startCase(attacker.slug)}
                     >
                       <ZImage
                         width={ZSizeFixed.Small}
@@ -155,10 +155,10 @@ export function ZTypeListPage() {
                         src={attacker.artwork}
                       />
                     </th>
-                    {ordered.map(({ name }) => {
-                      const modifier = damage(attacker, name);
+                    {ordered.map(({ slug }) => {
+                      const modifier = damage(attacker, slug);
                       return (
-                        <td key={name} data-damage={modifier}>
+                        <td key={slug} data-damage={modifier}>
                           {modifier}
                         </td>
                       );

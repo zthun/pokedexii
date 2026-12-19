@@ -68,7 +68,7 @@ describe("ZSpeciesListPage", () => {
     species = [bulbasaur, charmander, squirtle, pikachu];
 
     const options = new ZDataSourceStaticOptionsBuilder<IZSpecies>()
-      .search(new ZDataSearchFields(["name"]))
+      .search(new ZDataSearchFields(["slug"]))
       .build();
     const source = new ZDataSourceStatic(species, options);
     const pokemon = new ZDataSourceStatic(
@@ -79,7 +79,7 @@ describe("ZSpeciesListPage", () => {
         new ZPokemonBuilder().pikachu().build(),
       ],
       new ZDataSourceStaticOptionsBuilder<IZPokemon>()
-        .search(new ZDataSearchFields(["name"]))
+        .search(new ZDataSearchFields(["slug"]))
         .build(),
     );
 
@@ -88,7 +88,7 @@ describe("ZSpeciesListPage", () => {
     speciesService.count.mockImplementation((r) => source.count(r));
     speciesService.get.mockImplementation(async (s) => {
       const filter = new ZFilterBinaryBuilder()
-        .subject("name")
+        .subject("slug")
         .equal()
         .value(s)
         .build();
@@ -100,7 +100,7 @@ describe("ZSpeciesListPage", () => {
     pokemonService = mock<IZResourceService<IZPokemon>>();
     pokemonService.get.mockImplementation(async (n) => {
       const filter = new ZFilterBinaryBuilder()
-        .subject("name")
+        .subject("slug")
         .equal()
         .value(n)
         .build();
@@ -124,7 +124,7 @@ describe("ZSpeciesListPage", () => {
   it("should render named species tiles", async () => {
     // Arrange.
     const target = await createTestTarget();
-    const expected = species.map((p) => p.name);
+    const expected = species.map((p) => p.slug);
     expected.sort();
 
     // Act.
@@ -140,7 +140,7 @@ describe("ZSpeciesListPage", () => {
     // Arrange.
     const expected = new ZPokemonBuilder().charmander().build().types;
     const target = await createTestTarget();
-    const tile = await target.tile(charmander.name);
+    const tile = await target.tile(charmander.slug);
 
     // Act
     const badges = await tile!.types();
@@ -156,9 +156,9 @@ describe("ZSpeciesListPage", () => {
     const search = await target.search();
 
     // Act.
-    await search?.keyboard(pikachu.name);
+    await search?.keyboard(pikachu.slug);
     const tiles = await target.tiles();
-    const actual = await target.tile(pikachu.name);
+    const actual = await target.tile(pikachu.slug);
 
     // Assert.
     expect(tiles.length).toEqual(1);
@@ -168,13 +168,13 @@ describe("ZSpeciesListPage", () => {
   it("should navigate to the details page of a species when the navigation is clicked", async () => {
     // Arrange.
     const target = await createTestTarget();
-    const tile = await target.tile(charmander.name);
+    const tile = await target.tile(charmander.slug);
 
     // Act.
     await tile?.click();
     const actual = history.location.pathname;
 
     // Assert.
-    expect(actual).toEqual(`/pokemon/${charmander.name}`);
+    expect(actual).toEqual(`/pokemon/${charmander.slug}`);
   });
 });

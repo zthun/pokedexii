@@ -37,11 +37,11 @@ export function ZSpeciesVarietiesCard(props: IZSpeciesVarietiesCard) {
   const [main] = usePokemon(asStateData(species)?.main);
   const sprite = asStateData(main)?.artwork;
   const heading = useMemo(
-    () => startCase(asStateData(species)?.name),
+    () => startCase(asStateData(species)?.slug),
     [species],
   );
   const variety = useMemo(
-    () => startCase(asStateData(pokemon)?.name),
+    () => startCase(asStateData(pokemon)?.slug),
     [pokemon],
   );
   const num = useMemo(
@@ -110,7 +110,7 @@ export function ZSpeciesVarietiesCard(props: IZSpeciesVarietiesCard) {
     <div
       className="ZSpeciesVarietiesCard-root"
       data-name={speciesName}
-      data-variety={asStateData(pokemon)?.name}
+      data-variety={asStateData(pokemon)?.slug}
     >
       <ZResourceCard
         CardProps={{

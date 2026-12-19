@@ -68,7 +68,7 @@ export function ZEvolutionNodeList(props: IZEvolutionNodeList) {
     };
 
     requirements.push(
-      <ZLabel key={trigger.name}>{startCase(trigger.name)}</ZLabel>,
+      <ZLabel key={trigger.slug}>{startCase(trigger.slug)}</ZLabel>,
     );
 
     addRequirement(trigger.affection, "Affection");
@@ -90,7 +90,7 @@ export function ZEvolutionNodeList(props: IZEvolutionNodeList) {
     addRequirement(trigger.turnUpsideDown, "Turn Upside Down");
 
     return (
-      <div className="ZEvolution-trigger" key={`${trigger.name}-${index}`}>
+      <div className="ZEvolution-trigger" key={`${trigger.slug}-${index}`}>
         {requirements}
       </div>
     );

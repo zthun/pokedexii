@@ -57,9 +57,9 @@ describe("ZTypeListPage", () => {
 
     // Assert.
     expect(attacks).toEqual([
-      { attacker: electric.name, damage: ["1/2", "0", "2"] },
-      { attacker: ground.name, damage: ["2", "", ""] },
-      { attacker: water.name, damage: ["", "2", "1/2"] },
+      { attacker: electric.slug, damage: ["1/2", "0", "2"] },
+      { attacker: ground.slug, damage: ["2", "", ""] },
+      { attacker: water.slug, damage: ["", "2", "1/2"] },
     ]);
   });
 });

@@ -59,7 +59,7 @@ describe("ZSpeciesDetailsPage", () => {
     charizard$ = new ZSpeciesBuilder().charizard().build();
     charizard = new ZPokemonBuilder().charizard().build();
     history = createMemoryHistory({
-      initialEntries: [`/pokemon/${charizard$.name}`],
+      initialEntries: [`/pokemon/${charizard$.slug}`],
     });
 
     evolutionService = mock<IZResourceService<IZEvolution>>();
@@ -80,7 +80,7 @@ describe("ZSpeciesDetailsPage", () => {
     // Act.
     const actual = await target.species();
     // Assert.
-    expect(actual).toEqual(charizard$.name);
+    expect(actual).toEqual(charizard$.slug);
   });
 
   describe("Error", () => {
