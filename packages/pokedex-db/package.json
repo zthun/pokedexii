@@ -33,5 +33,9 @@
   "files": [
     "dist"
   ],
-  "sideEffects": false
+  "sideEffects": false,
+  "dependencies": {
+    "@zthun/dalmart-db": "^1.7.0",
+    "@zthun/dalmart-sqlite": "^1.7.0"
+  }
 }
