@@ -103,7 +103,7 @@ export class ZPokeApiTypeBuilder {
       id: type.id,
       move_damage_class: { name: "", url: "" },
       moves: [],
-      name: type.name,
+      name: type.slug,
       names: [],
       past_damage_relations: [],
       pokemon: [],

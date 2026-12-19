@@ -143,11 +143,11 @@ export class ZPokeApiPokemonBuilder {
       is_default: true,
       location_area_encounters: "",
       moves: [],
-      name: other.name,
+      name: other.slug,
       order: 1,
       species: ZPokeApiResource.toResource(
         ZPokedexCollection.PokemonSpecies,
-        other.name,
+        other.slug,
       ),
       sprites: {
         other: {

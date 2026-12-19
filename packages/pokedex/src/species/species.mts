@@ -55,7 +55,7 @@ export class ZSpeciesBuilder {
   public constructor() {
     this._species = {
       id: 0,
-      name: "missingno",
+      slug: "missingno",
       happiness: 0,
       capture: 0,
       evolution: 0,
@@ -87,7 +87,7 @@ export class ZSpeciesBuilder {
    *        This builder.
    */
   public name(name: string) {
-    this._species.name = name;
+    this._species.slug = name;
     return this;
   }
 
@@ -167,7 +167,7 @@ export class ZSpeciesBuilder {
    *        This builder.
    */
   public main(pokemon: string | IZPokemon) {
-    const variety = typeof pokemon === "string" ? pokemon : pokemon.name;
+    const variety = typeof pokemon === "string" ? pokemon : pokemon.slug;
     this._species.main = variety;
     return typeof pokemon === "object"
       ? this.artwork(pokemon.artwork).types(pokemon.types)

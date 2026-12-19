@@ -139,7 +139,7 @@ export class ZPokeApiEvolutionChainBuilder {
       const trigger = ZPokeApiResource.toResource(
         ZPokedexCollection.EvolutionTrigger,
         node.id,
-        node.name,
+        node.slug,
       );
       const turn_upside_down = node.turnUpsideDown;
 

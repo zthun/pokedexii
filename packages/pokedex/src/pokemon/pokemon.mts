@@ -133,7 +133,7 @@ export class ZPokemonBuilder {
   public constructor() {
     this._pokemon = {
       id: 0,
-      name: "missingno",
+      slug: "missingno",
       height: 0,
       weight: 0,
       stats: {
@@ -175,7 +175,7 @@ export class ZPokemonBuilder {
    *        This builder.
    */
   public name(name: string): this {
-    this._pokemon.name = name;
+    this._pokemon.slug = name;
     return this;
   }
 

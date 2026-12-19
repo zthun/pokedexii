@@ -193,7 +193,7 @@ describe("ZSpeciesApi", () => {
       const target = await createTestTarget();
       // Act.
       const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}/${$bulbasaur.name}`,
+        `/${endpoint}/${$bulbasaur.slug}`,
       );
       // Assert.
       expect(actual.status).toEqual(ZHttpCodeSuccess.OK);

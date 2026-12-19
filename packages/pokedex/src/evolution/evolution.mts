@@ -26,7 +26,7 @@ export class ZEvolutionBuilder {
   public constructor() {
     this._evolution = {
       id: 0,
-      name: "0",
+      slug: "0",
       head: new ZEvolutionNodeBuilder().build(),
     };
   }
@@ -42,7 +42,7 @@ export class ZEvolutionBuilder {
    */
   public id(id: number) {
     this._evolution.id = id;
-    this._evolution.name = String(id);
+    this._evolution.slug = String(id);
     return this;
   }
 

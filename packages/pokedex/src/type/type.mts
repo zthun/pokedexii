@@ -75,7 +75,7 @@ export class ZTypeBuilder {
   public constructor() {
     this._type = {
       id: 0,
-      name: ZType.Unknown,
+      slug: ZType.Unknown,
       doubleDamageFrom: [],
       doubleDamageTo: [],
       halfDamageFrom: [],
@@ -108,7 +108,7 @@ export class ZTypeBuilder {
    *        This builder.
    */
   public name(type: ZType) {
-    this._type.name = type;
+    this._type.slug = type;
     this._type.artwork = `/images/types/${type}.png`;
     return this;
   }

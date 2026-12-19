@@ -118,7 +118,7 @@ export class ZEvolutionTriggerBuilder {
   public constructor() {
     this._trigger = {
       id: 0,
-      name: ZEvolutionTrigger.Other,
+      slug: ZEvolutionTrigger.Other,
       rain: false,
       turnUpsideDown: false,
     };
@@ -148,7 +148,7 @@ export class ZEvolutionTriggerBuilder {
    *        This object.
    */
   public name(trigger: ZEvolutionTrigger) {
-    this._trigger.name = trigger;
+    this._trigger.slug = trigger;
     return this;
   }
 

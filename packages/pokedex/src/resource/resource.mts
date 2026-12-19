@@ -15,7 +15,7 @@ export interface IZResource<
    */
   id: I;
   /**
-   * The resource name, such as `bulbasaur`.
+   * The resource slug, such as `bulbasaur`.
    */
-  name: N;
+  slug: N;
 }

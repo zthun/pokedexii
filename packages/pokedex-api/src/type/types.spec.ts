@@ -157,7 +157,7 @@ describe("ZTypeApi", () => {
       const target = await createTestTarget();
       // Act.
       const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}/${water.name}`,
+        `/${endpoint}/${water.slug}`,
       );
       // Assert.
       expect(actual.status).toEqual(ZHttpCodeSuccess.OK);

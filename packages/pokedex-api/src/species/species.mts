@@ -143,14 +143,14 @@ export class ZPokeApiSpeciesBuilder {
       is_baby: false,
       is_legendary: false,
       is_mythical: false,
-      name: other.name,
+      name: other.slug,
       names: [
         {
           language: ZPokeApiResource.toResource(
             ZPokedexCollection.Language,
             "en",
           ),
-          name: other.name,
+          name: other.slug,
         },
       ],
       order: 0,
