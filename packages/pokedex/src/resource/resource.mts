@@ -3,7 +3,7 @@ import type { IZLocalizedString } from "./localized-string.mjs";
 /**
  * Identifies a Pokedex resource by its numeric ID and name.
  */
-export interface IZResource {
+export interface IZResource<TSlug extends string = string> {
   /**
    * The numeric identifier within the resource collection.
    */
@@ -14,7 +14,7 @@ export interface IZResource {
    *
    * This is also unique within a collection.
    */
-  slug: string;
+  slug: TSlug;
 
   /**
    * The localized name of the resource.
