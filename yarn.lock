@@ -4239,6 +4239,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@zthun/pokedex-db@workspace:packages/pokedex-db":
+  version: 0.0.0-use.local
+  resolution: "@zthun/pokedex-db@workspace:packages/pokedex-db"
+  dependencies:
+    "@zthun/janitor-ts-config": "npm:^21.2.8"
+    "@zthun/janitor-vite": "npm:^21.2.10"
+    typescript: "npm:^6.0.3"
+    vite: "npm:^8.4.4"
+  languageName: unknown
+  linkType: soft
+
 "@zthun/pokedex-web@workspace:packages/pokedex-web":
   version: 0.0.0-use.local
   resolution: "@zthun/pokedex-web@workspace:packages/pokedex-web"

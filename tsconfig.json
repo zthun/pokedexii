@@ -5,6 +5,7 @@
     "paths": {
       "@zthun/pokedex": ["./packages/pokedex/src/index.mts"],
       "@zthun/pokedex-api": ["./packages/pokedex-api/src/index.mts"],
+      "@zthun/pokedex-db": ["./packages/pokedex-db/src/index.mts"],
       "@zthun/pokedex-web": ["./packages/pokedex-web/src/index.mts"]
     }
   },
