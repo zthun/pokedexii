@@ -18,6 +18,7 @@ describe("ZDatabasePokedexii", () => {
     "species",
     "abilities",
     "pokemon",
+    "stats",
   ])("should populate %s", async (table) => {
     // Arrange.
     const target = await createTestTarget();
