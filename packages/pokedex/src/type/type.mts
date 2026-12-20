@@ -35,26 +35,32 @@ export interface IZType extends IZResource<ZType> {
    * Attacking types that deal double damage to this type.
    */
   doubleDamageFrom: ZType[];
+
   /**
    * Defending types that take double damage from this type.
    */
   doubleDamageTo: ZType[];
+
   /**
    * Attacking types that deal half damage to this type.
    */
   halfDamageFrom: ZType[];
+
   /**
    * Defending types that take half damage from this type.
    */
   halfDamageTo: ZType[];
+
   /**
    * Attacking types that deal zero damage to this type.
    */
   noDamageFrom: ZType[];
+
   /**
    * Defending types that take zero damage from this type.
    */
   noDamageTo: ZType[];
+
   /**
    * The URL path for the type icon.
    */
