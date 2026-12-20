@@ -14,8 +14,10 @@ describe("ZDatabasePokedexii", () => {
     "evolution_triggers",
     "evolution_variables",
     "evolution_chains",
-    "evolution",
+    "evolutions",
     "species",
+    "stats",
+    "pokemon",
   ])("should populate %s", async (table) => {
     // Arrange.
     const target = await createTestTarget();

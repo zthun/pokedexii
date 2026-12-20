@@ -27,7 +27,11 @@ export class ZDatabasePokedexii {
     await populate("evolution_variables");
     await populate("evolution_chains");
     await populate("species");
-    await populate("evolution");
+    await populate("evolutions");
+
+    await populate("abilities");
+
+    await populate("pokemon");
 
     return db;
   }
