@@ -16,7 +16,7 @@ describe("ZDatabasePokedexii", () => {
     "evolution_chains",
     "evolutions",
     "species",
-    "stats",
+    "abilities",
     "pokemon",
   ])("should populate %s", async (table) => {
     // Arrange.

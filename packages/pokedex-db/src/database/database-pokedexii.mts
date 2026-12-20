@@ -30,7 +30,6 @@ export class ZDatabasePokedexii {
     await populate("evolutions");
 
     await populate("abilities");
-
     await populate("pokemon");
 
     return db;
