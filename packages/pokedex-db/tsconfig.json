@@ -1,5 +1,8 @@
 {
   "$schema": "https://www.schemastore.org/tsconfig",
   "extends": ["@zthun/janitor-ts-config/base"],
+  "compilerOptions": {
+    "types": ["node"]
+  },
   "include": ["**/*.ts", "**/*.mts"]
 }
