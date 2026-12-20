@@ -15,6 +15,7 @@ describe("ZDatabasePokedexii", () => {
     "evolution_variables",
     "evolution_chains",
     "evolution",
+    "species",
   ])("should populate %s", async (table) => {
     // Arrange.
     const target = await createTestTarget();

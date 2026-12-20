@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 
 CREATE TABLE IF NOT EXISTS pokedex_evolution (
   id INTEGER PRIMARY KEY,
-  evolved_species_id INTEGER NOT NULL,
+  evolved_species_id INTEGER NOT NULL REFERENCES pokedex_species(id),
   evolution_trigger_id INTEGER NOT NULL REFERENCES pokedex_evolution_triggers(id),
   version_group_id INTEGER NOT NULL,
   is_default INTEGER NOT NULL CHECK (is_default IN (0, 1)),
@@ -19,9 +19,9 @@ CREATE TABLE IF NOT EXISTS pokedex_evolution (
   minimum_beauty INTEGER,
   minimum_affection INTEGER,
   relative_physical_stats INTEGER CHECK (relative_physical_stats IN (-1, 0, 1)),
-  party_species_id INTEGER,
+  party_species_id INTEGER REFERENCES pokedex_species(id),
   party_type_id INTEGER REFERENCES pokedex_types(id),
-  trade_species_id INTEGER,
+  trade_species_id INTEGER REFERENCES pokedex_species(id),
   needs_overworld_rain INTEGER NOT NULL CHECK (needs_overworld_rain IN (0, 1)),
   turn_upside_down INTEGER NOT NULL CHECK (turn_upside_down IN (0, 1)),
   needs_multiplayer INTEGER NOT NULL CHECK (needs_multiplayer IN (0, 1)),
@@ -785,6 +785,8 @@ CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_version_group_id ON pokedex_evo
 CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_trigger_item_id ON pokedex_evolution(trigger_item_id);
 CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_held_item_id ON pokedex_evolution(held_item_id);
 CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_known_move_type_id ON pokedex_evolution(known_move_type_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_party_species_id ON pokedex_evolution(party_species_id);
 CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_party_type_id ON pokedex_evolution(party_type_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_trade_species_id ON pokedex_evolution(trade_species_id);
 
 COMMIT;
