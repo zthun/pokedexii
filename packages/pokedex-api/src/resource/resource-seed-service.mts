@@ -7,7 +7,7 @@ import { ZHttpServiceToken } from "@zthun/webigail-nest";
 import { ZUrlBuilder } from "@zthun/webigail-url";
 
 import {
-  ZDatabaseToken,
+  ZDatabaseTokenDocument,
   ZPokedexCollection,
 } from "../database/pokedex-database.mjs";
 import type { IPokeApiResource, IPokeApiResourcePage } from "./resource.mjs";
@@ -43,7 +43,7 @@ export class ZResourceSeedService implements IZResourceSeedService {
    *        The HTTP client used for PokeAPI requests.
    */
   public constructor(
-    @Inject(ZDatabaseToken) private _dal: IZDatabaseDocument,
+    @Inject(ZDatabaseTokenDocument) private _dal: IZDatabaseDocument,
     @Inject(ZHttpServiceToken) private _http: IZHttpService,
   ) {}
 

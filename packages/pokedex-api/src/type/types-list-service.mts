@@ -13,7 +13,7 @@ import { ZType } from "@zthun/pokedex";
 
 import type { IZConverter } from "../convert/converter.mjs";
 import {
-  ZDatabaseToken,
+  ZDatabaseTokenDocument,
   ZPokedexCollection,
 } from "../database/pokedex-database.mjs";
 import type { IZResourceListService } from "../resource/resource-service.mjs";
@@ -37,7 +37,7 @@ export class ZTypesListService implements IZResourceListService<IZType> {
    *        The converter for search terms.
    */
   public constructor(
-    @Inject(ZDatabaseToken) private readonly _dal: IZDatabaseDocument,
+    @Inject(ZDatabaseTokenDocument) private readonly _dal: IZDatabaseDocument,
     @Inject(ZConvertToken)
     private readonly _converter: IZConverter<IPokeApiType[], IZType[]>,
     @Inject(ZSearchToken)

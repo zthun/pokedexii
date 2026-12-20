@@ -19,7 +19,7 @@ import {
 } from "vitest";
 
 import {
-  ZDatabaseToken,
+  ZDatabaseTokenDocument,
   ZPokedexCollection,
 } from "../database/pokedex-database.mjs";
 import { ZPokeApiPokemonBuilder } from "../pokemon/pokemon.mjs";
@@ -40,7 +40,7 @@ describe("ZSpeciesApi", () => {
 
   const createTestTarget = async () => {
     const module = await Test.createTestingModule({ imports: [ZSpeciesModule] })
-      .overrideProvider(ZDatabaseToken)
+      .overrideProvider(ZDatabaseTokenDocument)
       .useValue(dal)
       .compile();
 

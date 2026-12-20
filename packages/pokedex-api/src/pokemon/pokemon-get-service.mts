@@ -9,7 +9,7 @@ import type { IZPokemon } from "@zthun/pokedex";
 
 import type { IZConverter } from "../convert/converter.mjs";
 import {
-  ZDatabaseToken,
+  ZDatabaseTokenDocument,
   ZPokedexCollection,
 } from "../database/pokedex-database.mjs";
 import type { IZResourceGetService } from "../resource/resource-service.mjs";
@@ -28,7 +28,7 @@ export class ZPokemonGetService implements IZResourceGetService<IZPokemon> {
    *        The converter for upstream documents.
    */
   public constructor(
-    @Inject(ZDatabaseToken) private _dal: IZDatabaseDocument,
+    @Inject(ZDatabaseTokenDocument) private _dal: IZDatabaseDocument,
     @Inject(ZConvertToken)
     private readonly _converter: IZConverter<IPokeApiPokemon[], IZPokemon[]>,
   ) {}

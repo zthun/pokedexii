@@ -24,7 +24,7 @@ import {
 } from "vitest";
 
 import {
-  ZDatabaseToken,
+  ZDatabaseTokenDocument,
   ZPokedexCollection,
 } from "../database/pokedex-database.mjs";
 import type { IPokeApiSpecies } from "../species/species.mjs";
@@ -59,7 +59,7 @@ describe("ZResourceApi", () => {
       })
         .overrideProvider(ZHttpServiceToken)
         .useValue(http)
-        .overrideProvider(ZDatabaseToken)
+        .overrideProvider(ZDatabaseTokenDocument)
         .useValue(dal)
         .compile();
 

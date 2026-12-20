@@ -1,15 +1,19 @@
 import { Module } from "@nestjs/common";
 import { ZDatabaseOptionsBuilder } from "@zthun/dalmart-db";
 import { ZDatabaseMongo } from "@zthun/dalmart-mongo";
+import { ZDatabasePokedexii } from "@zthun/pokedex-db";
 import { env } from "process";
 
-import { ZDatabaseToken } from "./pokedex-database.mjs";
+import {
+  ZDatabaseTokenDocument,
+  ZDatabaseTokenRelational,
+} from "./pokedex-database.mjs";
 
-/** Provides the MongoDB connection for the Pokedex database. */
+/** Provides the document and relational databases for the Pokedex API. */
 @Module({
   providers: [
     {
-      provide: ZDatabaseToken,
+      provide: ZDatabaseTokenDocument,
       useValue: new ZDatabaseMongo(
         new ZDatabaseOptionsBuilder()
           .database("pokedex")
@@ -17,7 +21,12 @@ import { ZDatabaseToken } from "./pokedex-database.mjs";
           .build(),
       ),
     },
+    {
+      provide: ZDatabaseTokenRelational,
+      // eslint-disable-next-line @eslint-react/no-unnecessary-use-prefix
+      useFactory: () => ZDatabasePokedexii.create(),
+    },
   ],
-  exports: [ZDatabaseToken],
+  exports: [ZDatabaseTokenDocument, ZDatabaseTokenRelational],
 })
 export class ZPokedexDatabaseModule {}

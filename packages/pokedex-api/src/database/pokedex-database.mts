@@ -1,5 +1,12 @@
 /** Nest injection token for the Pokedex document database. */
-export const ZDatabaseToken = Symbol();
+
+/** Relational database for pokemon data. */
+export const ZDatabaseTokenRelational = Symbol();
+
+/**
+ * @deprecated Move to use the relational database.
+ */
+export const ZDatabaseTokenDocument = Symbol();
 
 /** MongoDB collection names used by the API and its PokeAPI importer. */
 export enum ZPokedexCollection {

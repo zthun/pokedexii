@@ -11,7 +11,7 @@ import { keyBy, mapValues } from "lodash-es";
 
 import type { IZConverter } from "../convert/converter.mjs";
 import {
-  ZDatabaseToken,
+  ZDatabaseTokenDocument,
   ZPokedexCollection,
 } from "../database/pokedex-database.mjs";
 import type { IPokeApiType } from "../type/type.mjs";
@@ -30,7 +30,7 @@ export class ZPokemonConvert implements IZConverter<
    *        The database used to look up type damage relations.
    */
   public constructor(
-    @Inject(ZDatabaseToken) private readonly _dal: IZDatabaseDocument,
+    @Inject(ZDatabaseTokenDocument) private readonly _dal: IZDatabaseDocument,
   ) {}
 
   /**
