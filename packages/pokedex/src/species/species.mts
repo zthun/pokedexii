@@ -11,30 +11,37 @@ export interface IZSpecies extends IZResource {
    * The national id of the pokemon species.
    */
   id: number;
+
   /**
    * The base happiness.
    */
   happiness: number;
+
   /**
    * The capture rate.
    */
   capture: number;
+
   /**
    * The id of the evolution chain for the species.
    */
   evolution: number;
-  /**
-   * The pokemon variants included in the species.
-   */
-  varieties: string[];
-  /**
-   * The default variety of pokemon that represents the species.
-   */
-  main: string;
+
   /**
    * The artwork URL of the default variety, when available.
    */
   artwork?: string;
+
+  /**
+   * The pokemon variants included in the species.
+   */
+  varieties: string[];
+
+  /**
+   * The default variety of pokemon that represents the species.
+   */
+  main: string;
+
   /**
    * The types of the main variant of the species.
    */
