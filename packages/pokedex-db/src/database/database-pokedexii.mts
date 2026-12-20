@@ -20,6 +20,9 @@ export class ZDatabasePokedexii {
     await populate("item_categories");
     await populate("items");
 
+    await populate("types");
+    await populate("type_damages");
+
     return db;
   }
 }
