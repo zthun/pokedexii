@@ -1,7 +1,7 @@
 -- PokeAPI/pokeapi@b5b860c21d16c158c53cf5a26bc576fac17ea1e9: pokemon_evolution.csv
 BEGIN TRANSACTION;
 
-CREATE TABLE IF NOT EXISTS pokedex_evolution (
+CREATE TABLE IF NOT EXISTS pokedex_evolutions (
   id INTEGER PRIMARY KEY,
   evolved_species_id INTEGER NOT NULL REFERENCES pokedex_species(id),
   evolution_trigger_id INTEGER NOT NULL REFERENCES pokedex_evolution_triggers(id),
@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS pokedex_evolution (
 );
 
 -- Preserve existing rows when initialization is repeated.
-INSERT INTO pokedex_evolution (
+INSERT INTO pokedex_evolutions (
   id,
   evolved_species_id,
   evolution_trigger_id,
@@ -779,14 +779,14 @@ INSERT INTO pokedex_evolution (
   (707, 903, 1, 25, 1, NULL, NULL, NULL, NULL, 303, 'day', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 0, 0, 0, NULL, 10404, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL)
 ON CONFLICT(id) DO NOTHING;
 
-CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_evolved_species_id ON pokedex_evolution(evolved_species_id);
-CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_evolution_trigger_id ON pokedex_evolution(evolution_trigger_id);
-CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_version_group_id ON pokedex_evolution(version_group_id);
-CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_trigger_item_id ON pokedex_evolution(trigger_item_id);
-CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_held_item_id ON pokedex_evolution(held_item_id);
-CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_known_move_type_id ON pokedex_evolution(known_move_type_id);
-CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_party_species_id ON pokedex_evolution(party_species_id);
-CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_party_type_id ON pokedex_evolution(party_type_id);
-CREATE INDEX IF NOT EXISTS idx_pokedex_evolution_trade_species_id ON pokedex_evolution(trade_species_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolutions_evolved_species_id ON pokedex_evolutions(evolved_species_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolutions_evolution_trigger_id ON pokedex_evolutions(evolution_trigger_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolutions_version_group_id ON pokedex_evolutions(version_group_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolutions_trigger_item_id ON pokedex_evolutions(trigger_item_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolutions_held_item_id ON pokedex_evolutions(held_item_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolutions_known_move_type_id ON pokedex_evolutions(known_move_type_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolutions_party_species_id ON pokedex_evolutions(party_species_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolutions_party_type_id ON pokedex_evolutions(party_type_id);
+CREATE INDEX IF NOT EXISTS idx_pokedex_evolutions_trade_species_id ON pokedex_evolutions(trade_species_id);
 
 COMMIT;
