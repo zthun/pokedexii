@@ -16,10 +16,9 @@ export class ZDatabasePokedexii {
       await db.exec(sql);
     }
 
+    await populate("item_pockets");
+    await populate("item_categories");
     await populate("items");
-    await populate("evolution");
-    await populate("pokemon");
-    await populate("species");
 
     return db;
   }
