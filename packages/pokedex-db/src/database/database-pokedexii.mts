@@ -23,6 +23,11 @@ export class ZDatabasePokedexii {
     await populate("types");
     await populate("type_damages");
 
+    await populate("evolution_triggers");
+    await populate("evolution_variables");
+    await populate("evolution_chains");
+    await populate("evolution");
+
     return db;
   }
 }
