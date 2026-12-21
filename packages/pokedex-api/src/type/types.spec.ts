@@ -1,192 +1,160 @@
 import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
-import type { IZDatabaseDocument } from "@zthun/dalmart-db";
-import { ZDatabaseOptionsBuilder } from "@zthun/dalmart-db";
-import type { IZDatabaseServer } from "@zthun/dalmart-memory";
-import { ZDatabaseServerDocument } from "@zthun/dalmart-memory";
 import type { IZType } from "@zthun/pokedex";
 import { ZTypeBuilder } from "@zthun/pokedex";
 import { ZHttpCodeClient, ZHttpCodeSuccess } from "@zthun/webigail-http";
 import request from "supertest";
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  beforeEach,
-  describe,
-  expect,
-  it,
-} from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import {
-  ZDatabaseTokenDocument,
-  ZPokedexCollection,
-} from "../database/pokedex-database.mjs";
-import { ZPokeApiTypeBuilder } from "./type.mjs";
 import { ZTypesModule } from "./types-module.mjs";
 
 describe("ZTypeApi", () => {
-  const endpoint = "types";
-
-  let server: IZDatabaseServer<IZDatabaseDocument>;
-  let dal: IZDatabaseDocument;
-  let fire: IZType;
-  let water: IZType;
-  let electric: IZType;
-  let ground: IZType;
-  let rock: IZType;
-  let types: IZType[];
-  let _target: INestApplication<any>;
-
-  const createTestTarget = async () => {
-    const module = await Test.createTestingModule({ imports: [ZTypesModule] })
-      .overrideProvider(ZDatabaseTokenDocument)
-      .useValue(dal)
-      .compile();
-
-    _target = module.createNestApplication();
-    await _target.init();
-    return _target;
-  };
+  let app: INestApplication;
 
   beforeAll(async () => {
-    const options = new ZDatabaseOptionsBuilder()
-      .database("types-test-database")
-      .timeout(30000)
-      .build();
-    server = new ZDatabaseServerDocument();
-    dal = await server.start(options);
+    const module = await Test.createTestingModule({
+      imports: [ZTypesModule],
+    }).compile();
+    app = module.createNestApplication();
+    await app.init();
   });
 
   afterAll(async () => {
-    await server.stop();
+    await app.close();
   });
 
-  beforeEach(async () => {
-    fire = new ZTypeBuilder().fire().build();
-    water = new ZTypeBuilder().water().build();
-    electric = new ZTypeBuilder().electric().build();
-    ground = new ZTypeBuilder().ground().build();
-    rock = new ZTypeBuilder().rock().build();
-    types = [fire, water, electric, ground, rock];
-
-    const _types = types.map((s) => new ZPokeApiTypeBuilder().from(s).build());
-
-    await dal.delete(ZPokedexCollection.Type);
-    await dal.create(ZPokedexCollection.Type, _types);
-  });
-
-  afterEach(async () => {
-    await _target?.close();
+  const sortDamageFrom = (type: IZType) => ({
+    ...type,
+    doubleDamageFrom: type.doubleDamageFrom.toSorted(),
+    halfDamageFrom: type.halfDamageFrom.toSorted(),
+    noDamageFrom: type.noDamageFrom.toSorted(),
   });
 
   describe("List", () => {
-    it("should list all types", async () => {
+    it("should list only the 18 standard types in ID order", async () => {
       // Arrange.
-      const target = await createTestTarget();
+      const target = request(app.getHttpServer());
+
       // Act.
-      const actual = await request(target.getHttpServer()).get(`/${endpoint}`);
+      const actual = await target.get("/types");
+
       // Assert.
-      expect(actual.status).toEqual(ZHttpCodeSuccess.OK);
-      expect(actual.body.data).toEqual(types);
+      expect(actual.status).toBe(ZHttpCodeSuccess.OK);
+      expect(actual.body.data.map((type: IZType) => type.id)).toEqual(
+        Array.from({ length: 18 }, (_, i) => i + 1),
+      );
     });
 
-    it("should return the specific count", async () => {
+    it("should keep the total count on the second page", async () => {
       // Arrange.
-      const target = await createTestTarget();
+      const target = request(app.getHttpServer());
+
       // Act.
-      const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}?size=1`,
-      );
-      // Assert
-      expect(actual.body.count).toEqual(types.length);
+      const actual = await target.get("/types?page=2&size=2");
+
+      // Assert.
+      expect(actual.body).toMatchObject({
+        count: 18,
+        data: [{ slug: "flying" }, { slug: "poison" }],
+      });
     });
 
-    it("should return the specific page size", async () => {
+    it("should sort by name before paging", async () => {
       // Arrange.
-      const target = await createTestTarget();
+      const target = request(app.getHttpServer());
+
       // Act.
-      const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}?size=2`,
-      );
+      const actual = await target.get("/types?sort=desc(name)&size=2");
+
       // Assert.
-      expect(actual.status).toEqual(ZHttpCodeSuccess.OK);
-      expect(actual.body.data).toEqual(types.slice(0, 2));
+      expect(actual.body.data).toMatchObject([
+        { slug: "water" },
+        { slug: "steel" },
+      ]);
     });
 
-    it("should return the correct page number", async () => {
-      // Arrange.
-      const target = await createTestTarget();
-      // Act.
-      const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}?page=2&size=2`,
-      );
-      // Assert.
-      expect(actual.status).toEqual(ZHttpCodeSuccess.OK);
-      expect(actual.body.data).toEqual(types.slice(2, 4));
-    });
+    it.each(["11", "waT"])(
+      "should find Water by %s with all matchups",
+      async (search) => {
+        // Arrange.
+        const target = request(app.getHttpServer());
+        const water = new ZTypeBuilder().water().build();
 
-    it("should return species that match the id", async () => {
-      // Arrange.
-      const target = await createTestTarget();
-      // Act.
-      const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}?search=${water.id}`,
-      );
-      // Assert.
-      expect(actual.status).toEqual(ZHttpCodeSuccess.OK);
-      expect(actual.body.data).toEqual([water]);
-    });
+        // Act.
+        const actual = await target.get("/types").query({ search });
 
-    it("should return species that match the name", async () => {
+        // Assert.
+        expect(actual.body.count).toBe(1);
+        expect(actual.body.data.map(sortDamageFrom)).toEqual([
+          sortDamageFrom(water),
+        ]);
+      },
+    );
+
+    it("should preserve the filtered count beyond the last page", async () => {
       // Arrange.
-      const target = await createTestTarget();
+      const target = request(app.getHttpServer());
+
       // Act.
-      const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}?search=waT`,
-      );
+      const actual = await target.get("/types?search=water&size=1&page=2");
+
       // Assert.
-      expect(actual.status).toEqual(ZHttpCodeSuccess.OK);
-      expect(actual.body.data).toEqual([water]);
+      expect(actual.body).toMatchObject({ count: 1, data: [] });
     });
   });
 
   describe("Get", () => {
-    it("should retrieve the specific species by name", async () => {
+    it.each(["10", "fire"])("should retrieve Fire by %s", async (id) => {
       // Arrange.
-      const target = await createTestTarget();
+      const target = request(app.getHttpServer());
+      const fire = new ZTypeBuilder().fire().build();
+
       // Act.
-      const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}/${water.slug}`,
-      );
+      const actual = await target.get(`/types/${id}`);
+
       // Assert.
-      expect(actual.status).toEqual(ZHttpCodeSuccess.OK);
-      expect(actual.body).toEqual(water);
+      expect(actual.status).toBe(ZHttpCodeSuccess.OK);
+      expect(sortDamageFrom(actual.body)).toMatchObject(sortDamageFrom(fire));
     });
 
-    it("should retrieve the specific species by id", async () => {
+    it("should distinguish offensive and defensive immunities", async () => {
       // Arrange.
-      const target = await createTestTarget();
+      const target = request(app.getHttpServer());
+
       // Act.
-      const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}/${fire.id}`,
-      );
+      const actual = await target.get("/types/ground");
+
       // Assert.
-      expect(actual.status).toEqual(ZHttpCodeSuccess.OK);
-      expect(actual.body).toEqual(fire);
+      expect(actual.body).toMatchObject({
+        noDamageFrom: ["electric"],
+        noDamageTo: ["flying"],
+      });
     });
 
-    it("should return a not found if the species does not exist", async () => {
+    it("should retrieve unlisted types without matchups", async () => {
       // Arrange.
-      const target = await createTestTarget();
-      const id = "next-gen-type";
+      const target = request(app.getHttpServer());
+
       // Act.
-      const actual = await request(target.getHttpServer()).get(
-        `/${endpoint}/${id}`,
-      );
+      const actual = await target.get("/types/stellar");
+
       // Assert.
-      expect(actual.status).toEqual(ZHttpCodeClient.NotFound);
-      expect(actual.body.message).toBeTruthy();
+      expect(actual.body).toMatchObject({
+        slug: "stellar",
+        doubleDamageFrom: [],
+        doubleDamageTo: [],
+      });
+    });
+
+    it("should return not found for a partial slug", async () => {
+      // Arrange.
+      const target = request(app.getHttpServer());
+
+      // Act.
+      const actual = await target.get("/types/wat");
+
+      // Assert.
+      expect(actual.status).toBe(ZHttpCodeClient.NotFound);
     });
   });
 });
