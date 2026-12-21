@@ -1,12 +1,14 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { IZDatabaseRelational } from "@zthun/dalmart-db";
+import { firstDefined } from "@zthun/helpful-fn";
 import type { IZDataRequest, IZPage } from "@zthun/helpful-query";
-import { ZPageBuilder, ZSortDirection } from "@zthun/helpful-query";
+import { ZPageBuilder, ZSortBuilder } from "@zthun/helpful-query";
 import type { IZType } from "@zthun/pokedex";
 import { IZPokedexDbType } from "@zthun/pokedex-db";
 
 import { ZDatabaseTokenRelational } from "../database/pokedex-database.mjs";
 import type { IZResourceListService } from "../resource/resource-service.mjs";
+import { ZSerializeSortSql } from "./serialize-sort-sql.mjs";
 import { withTypeDamage } from "./type.mjs";
 
 /** Lists standard battle types, excluding Unknown, Shadow, and Stellar. */
@@ -18,33 +20,32 @@ export class ZTypesListService implements IZResourceListService<IZType> {
   ) {}
 
   public async list(request: IZDataRequest): Promise<IZPage<IZType>> {
-    const order: string[] = [];
-    for (const { subject, direction } of request.sort ?? []) {
-      const column = subject === "name" ? "slug" : subject;
-      if (column === "id" || column === "slug") {
-        const dir = direction === ZSortDirection.Descending ? "DESC" : "ASC";
-        order.push(`${column} ${dir}`);
-      }
-    }
-    order.push("id");
+    const search = firstDefined("", request.search);
+    // Only a limited number of types exists, so 1000 is more than enough
+    // for decades of future games.
+    const page = Math.max(1, firstDefined(1, request?.page));
+    const size = firstDefined(1000, request.size);
 
-    const search = request.search ?? "";
-    const rows = await this._db.query<IZPokedexDbType>(
-      `SELECT id, slug FROM pokedex_types
-       WHERE slug NOT IN ('unknown', 'shadow', 'stellar')
-         AND (id = ? OR instr(slug, lower(?)) > 0)
-       ORDER BY ${order.join(", ")}`,
-      [search, search],
-    );
+    const trailing = new ZSortBuilder().ascending("id").build();
+    const allowlist = ["id", "slug"];
+    const serializeSort = new ZSerializeSortSql({ allowlist, trailing });
+    const order = serializeSort.serialize(request?.sort);
+
+    const select = "SELECT id, slug";
+    const from = "FROM pokedex_types";
+    const limit = `LIMIT ${size}`;
+    const offset = `OFFSET ${(page - 1) * size}`;
+    const where = `WHERE slug NOT IN ('unknown', 'shadow', 'stellar') AND (id = ? OR instr(slug, ?) > 0)`;
+
+    type T = IZPokedexDbType;
+    let query = `${select} ${from} ${where} ${order} ${limit} ${offset}`;
+    const rows = await this._db.query<T>(query, [search, search]);
+    query = `SELECT count(id) as count ${from} ${where}`;
+    const [aggregate] = await this._db.query(query, [search, search]);
 
     // At most 18 rows match. Count before paging, then load only the page's matchups.
-    const size = request.size && request.size > 0 ? request.size : rows.length;
-    const offset = (Math.max(1, request.page ?? 1) - 1) * size;
-    const data = await withTypeDamage(
-      this._db,
-      rows.slice(offset, offset + size),
-    );
+    const data = await withTypeDamage(this._db, rows);
 
-    return new ZPageBuilder<IZType>().data(data).count(rows.length).build();
+    return new ZPageBuilder<IZType>().data(data).count(aggregate.count).build();
   }
 }

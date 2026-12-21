@@ -59,12 +59,12 @@ describe("ZTypeApi", () => {
       });
     });
 
-    it("should sort by name before paging", async () => {
+    it("should sort by slug before paging", async () => {
       // Arrange.
       const target = request(app.getHttpServer());
 
       // Act.
-      const actual = await target.get("/types?sort=desc(name)&size=2");
+      const actual = await target.get("/types?sort=desc(slug)&size=2");
 
       // Assert.
       expect(actual.body.data).toMatchObject([
@@ -73,7 +73,7 @@ describe("ZTypeApi", () => {
       ]);
     });
 
-    it.each(["11", "waT"])(
+    it.each(["11", "water", "wat"])(
       "should find Water by %s with all matchups",
       async (search) => {
         // Arrange.
@@ -90,6 +90,17 @@ describe("ZTypeApi", () => {
         ]);
       },
     );
+
+    it("should return no rows when the slug casing differs", async () => {
+      // Arrange.
+      const target = request(app.getHttpServer());
+
+      // Act.
+      const actual = await target.get("/types").query({ search: "FIRE" });
+
+      // Assert.
+      expect(actual.body).toMatchObject({ count: 0, data: [] });
+    });
 
     it("should preserve the filtered count beyond the last page", async () => {
       // Arrange.
