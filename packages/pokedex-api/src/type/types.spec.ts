@@ -3,6 +3,7 @@ import { Test } from "@nestjs/testing";
 import type { IZType } from "@zthun/pokedex";
 import { ZTypeBuilder } from "@zthun/pokedex";
 import { ZHttpCodeClient, ZHttpCodeSuccess } from "@zthun/webigail-http";
+import { sortBy } from "lodash-es";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -25,9 +26,9 @@ describe("ZTypeApi", () => {
 
   const sortDamageFrom = (type: IZType) => ({
     ...type,
-    doubleDamageFrom: type.doubleDamageFrom.toSorted(),
-    halfDamageFrom: type.halfDamageFrom.toSorted(),
-    noDamageFrom: type.noDamageFrom.toSorted(),
+    doubleDamageFrom: sortBy(type.doubleDamageFrom),
+    halfDamageFrom: sortBy(type.halfDamageFrom),
+    noDamageFrom: sortBy(type.noDamageFrom),
   });
 
   describe("List", () => {
