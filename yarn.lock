@@ -3975,62 +3975,62 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@zthun/dalmart-db@npm:^1.7.5":
-  version: 1.7.5
-  resolution: "@zthun/dalmart-db@npm:1.7.5"
+"@zthun/dalmart-db@npm:^1.7.6":
+  version: 1.7.6
+  resolution: "@zthun/dalmart-db@npm:1.7.6"
   dependencies:
     "@zthun/helpful-fn": "npm:^11.3.2"
     "@zthun/helpful-query": "npm:^11.3.2"
     lodash-es: "npm:^4.18.1"
-  checksum: 10c0/c09ed5c5996c884f7282cabb339e2c2b86ecdc6ebfb9f7abb4f6d546e4086c9af22b21dff0ad112f16ba1195ef42e63988abcd0ed67e99dfb17550f11a22e219
+  checksum: 10c0/432899e97be1266fdccd61d314e83941469d07b5000d6fda9018dab083aebc829e4f6bb55ca820173383db289feec5e7313321f454a72b8d6c1fffa6be5c2288
   languageName: node
   linkType: hard
 
-"@zthun/dalmart-memory@npm:^1.7.5":
-  version: 1.7.5
-  resolution: "@zthun/dalmart-memory@npm:1.7.5"
+"@zthun/dalmart-memory@npm:^1.7.6":
+  version: 1.7.6
+  resolution: "@zthun/dalmart-memory@npm:1.7.6"
   dependencies:
-    "@zthun/dalmart-db": "npm:^1.7.5"
-    "@zthun/dalmart-mongo": "npm:^1.7.5"
-    "@zthun/dalmart-storage": "npm:^1.7.5"
+    "@zthun/dalmart-db": "npm:^1.7.6"
+    "@zthun/dalmart-mongo": "npm:^1.7.6"
+    "@zthun/dalmart-storage": "npm:^1.7.6"
     "@zthun/helpful-fn": "npm:^11.3.2"
     mongodb-memory-server: "npm:^12.1.0"
-  checksum: 10c0/2e6612810c0795017a93844102c3d2db9e6f4ab54153a58ba7675db9f96e76b4e59ca215b7f1764f27041ec990f08bcf0da777b0929385d6559c37a5d707763f
+  checksum: 10c0/2d1912db420651fe7b755e711857fd1e680ec25b19027b192fa19420319edcf99e265363d356311c36ecdbcc91c0a7488852a2512e0cd6e29125f72df0fb33d9
   languageName: node
   linkType: hard
 
-"@zthun/dalmart-mongo@npm:^1.7.5":
-  version: 1.7.5
-  resolution: "@zthun/dalmart-mongo@npm:1.7.5"
+"@zthun/dalmart-mongo@npm:^1.7.6":
+  version: 1.7.6
+  resolution: "@zthun/dalmart-mongo@npm:1.7.6"
   dependencies:
-    "@zthun/dalmart-db": "npm:^1.7.5"
+    "@zthun/dalmart-db": "npm:^1.7.6"
     "@zthun/helpful-fn": "npm:^11.3.2"
     "@zthun/helpful-query": "npm:^11.3.2"
     mongodb: "npm:^8.0.0"
-  checksum: 10c0/6ff28d554b0c1552dec64e9d092feb5264aace82e0ac9c89e0ba26f31414fd7b5cfbdb00581d526127abe9a53bd8be764defa48ed18bf564f82464ce8d5bb87e
+  checksum: 10c0/73e924429b1a04d724083921727872631211235a5aecb1b148e711b0923fe6c0b3dcc5554d70f183a393b98029c0f263ec1d049a68b7f9538cfb31d8be500976
   languageName: node
   linkType: hard
 
-"@zthun/dalmart-sqlite@npm:^1.7.5":
-  version: 1.7.5
-  resolution: "@zthun/dalmart-sqlite@npm:1.7.5"
+"@zthun/dalmart-sqlite@npm:^1.7.6":
+  version: 1.7.6
+  resolution: "@zthun/dalmart-sqlite@npm:1.7.6"
   dependencies:
-    "@zthun/dalmart-db": "npm:^1.7.5"
+    "@zthun/dalmart-db": "npm:^1.7.6"
     "@zthun/helpful-fn": "npm:^11.3.2"
     "@zthun/helpful-query": "npm:^11.3.2"
     lodash-es: "npm:^4.18.1"
     postgrator: "npm:^8.0.1"
-  checksum: 10c0/b8e7c03b48c7ad2fbbfc71063fcf4b04d9c09751c702d58279d600bfb020a2f23a157f6919be556db2ad8f1c1453eeb720c07a3cb6b8aea9d101479db2f54a4c
+  checksum: 10c0/63486f5794d710bb476308bbd08e1e1c03c6e7deabcc78ba202f93371dc39ee2e215a4278481a79e887c80c5394c2b45472ebd466d6d703a597e61cc46aff0a1
   languageName: node
   linkType: hard
 
-"@zthun/dalmart-storage@npm:^1.7.5":
-  version: 1.7.5
-  resolution: "@zthun/dalmart-storage@npm:1.7.5"
+"@zthun/dalmart-storage@npm:^1.7.6":
+  version: 1.7.6
+  resolution: "@zthun/dalmart-storage@npm:1.7.6"
   dependencies:
-    "@zthun/dalmart-db": "npm:^1.7.5"
+    "@zthun/dalmart-db": "npm:^1.7.6"
     "@zthun/helpful-fn": "npm:^11.3.2"
-  checksum: 10c0/1363264e5d26a27e0a98293aa74a5d723d82ce4d2b9e8721fde84a1187ee2c2e2c58783d2e1317e981e2751190ff3c33c4a48ed881c8294aef7eae6a1f6ac731
+  checksum: 10c0/765d0576e390e477d3cdfb858843211bbf2b944180c9a331afa53c6a6af894b452f553708ea2da04ea1756b6b10f69935ebc3784728edf98bac8c14fa0eed5c7
   languageName: node
   linkType: hard
 
@@ -4232,9 +4232,9 @@ __metadata:
     "@nestjs/swagger": "npm:^12.1.3"
     "@nestjs/testing": "npm:^12.7.4"
     "@nestjs/throttler": "npm:^6.8.0"
-    "@zthun/dalmart-db": "npm:^1.7.5"
-    "@zthun/dalmart-memory": "npm:^1.7.5"
-    "@zthun/dalmart-mongo": "npm:^1.7.5"
+    "@zthun/dalmart-db": "npm:^1.7.6"
+    "@zthun/dalmart-memory": "npm:^1.7.6"
+    "@zthun/dalmart-mongo": "npm:^1.7.6"
     "@zthun/helpful-fn": "npm:^11.3.2"
     "@zthun/helpful-query": "npm:^11.3.2"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
@@ -4265,8 +4265,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@zthun/pokedex-db@workspace:packages/pokedex-db"
   dependencies:
-    "@zthun/dalmart-db": "npm:^1.7.5"
-    "@zthun/dalmart-sqlite": "npm:^1.7.5"
+    "@zthun/dalmart-db": "npm:^1.7.6"
+    "@zthun/dalmart-sqlite": "npm:^1.7.6"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.10"
     typescript: "npm:^6.0.3"
@@ -4310,7 +4310,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@zthun/pokedex@workspace:packages/pokedex"
   dependencies:
-    "@zthun/dalmart-db": "npm:^1.7.5"
+    "@zthun/dalmart-db": "npm:^1.7.6"
     "@zthun/helpful-fn": "npm:^11.3.2"
     "@zthun/helpful-query": "npm:^11.3.2"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
@@ -7920,9 +7920,9 @@ __metadata:
   linkType: hard
 
 "lru-cache@npm:^11.0.0, lru-cache@npm:^11.1.0, lru-cache@npm:^11.2.1":
-  version: 11.6.4
-  resolution: "lru-cache@npm:11.6.4"
-  checksum: 10c0/4be226ca6b84e70ad354371e6ffc2f0ac75f987e65771ecf8792ef29d1c374ee2e691e24a79c6f7d4dd2862b5061c80070fb050288197efe94a9aeb2f2ac4b38
+  version: 11.6.6
+  resolution: "lru-cache@npm:11.6.6"
+  checksum: 10c0/b81a341c6b556f505ad8376789416b93c33aba618ad9f8dbfd8d1516ec8f800f3221bb5d2cbb5103daf8ddc8573302d30f1ac8f5e1a5862078b7df0c98db9a04
   languageName: node
   linkType: hard
 
