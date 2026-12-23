@@ -40,7 +40,7 @@
   ],
   "sideEffects": false,
   "dependencies": {
-    "@zthun/dalmart-db": "^1.7.5",
-    "@zthun/dalmart-sqlite": "^1.7.5"
+    "@zthun/dalmart-db": "^1.7.6",
+    "@zthun/dalmart-sqlite": "^1.7.6"
   }
 }
