@@ -137,8 +137,8 @@ export async function withTypeDamage(
     types.set(slug, new ZTypeBuilder().id(id).name(slug).build());
   }
 
-  const damage = await db.query<ZDatabaseRow>(
-    `WITH selected AS (SELECT value FROM json_each(?))
+  const query = `
+     WITH selected AS (SELECT value FROM json_each(?))
      SELECT 
         a.slug AS attacker_slug, 
         d.slug AS defender_slug, 
@@ -150,9 +150,10 @@ export async function withTypeDamage(
         AND (
           m.attacker_id IN selected OR 
           m.defender_id IN selected
-        )`,
-    [JSON.stringify(rows.map((row) => row.id))],
-  );
+        )`;
+  const sql = await db.sql(query);
+  const params = [JSON.stringify(rows.map((row) => row.id))];
+  const damage = await db.query<ZDatabaseRow>(sql, params);
 
   for (const { attacker_slug, defender_slug, damage_factor } of damage) {
     const from = types.get(attacker_slug);

@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { createReadStream } from "node:fs";
 import { createRequire } from "node:module";
 
 import type { IZDatabaseRelational } from "@zthun/dalmart-db";
@@ -11,7 +11,8 @@ export class ZDatabasePokedexii {
     const db = new ZDatabaseSqlite();
 
     async function populate(name: string) {
-      const sql = await readFile(scripts.resolve(`#scripts/${name}`), "utf-8");
+      const path = scripts.resolve(`#scripts/${name}`);
+      const sql = createReadStream(path, "utf-8");
       await db.exec(sql);
     }
 

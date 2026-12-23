@@ -12,19 +12,18 @@ import { withTypeDamage } from "./type.mjs";
 export class ZTypesGetService implements IZResourceGetService<IZType> {
   public constructor(
     @Inject(ZDatabaseTokenRelational)
-    private readonly _db: IZDatabaseRelational,
+    private readonly _db: IZDatabaseRelational<unknown>,
   ) {}
 
-  public async get(identification: string | number): Promise<IZType> {
-    const rows = await this._db.query<IZPokedexDbType>(
-      `SELECT id, slug FROM pokedex_types WHERE id = ? OR slug = ?`,
-      [identification, identification],
-    );
+  public async get(id: string | number): Promise<IZType> {
+    const query = `SELECT id, slug FROM pokedex_types WHERE id = :id OR slug = :id`;
+    const sql = await this._db.sql(query);
+    const rows = await this._db.query<IZPokedexDbType>(sql, { id });
 
     const [type] = await withTypeDamage(this._db, rows);
 
     if (!type) {
-      throw new NotFoundException(`Type, ${identification}, was not found.`);
+      throw new NotFoundException(`Type, ${id}, was not found.`);
     }
     return type;
   }

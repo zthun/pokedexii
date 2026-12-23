@@ -39,9 +39,11 @@ export class ZTypesListService implements IZResourceListService<IZType> {
 
     type T = IZPokedexDbType;
     let query = `${select} ${from} ${where} ${order} ${limit} ${offset}`;
-    const rows = await this._db.query<T>(query, [search, search]);
+    let sql = await this._db.sql(query);
+    const rows = await this._db.query<T>(sql, [search, search]);
     query = `SELECT count(id) as count ${from} ${where}`;
-    const [aggregate] = await this._db.query(query, [search, search]);
+    sql = await this._db.sql(query);
+    const [aggregate] = await this._db.query(sql, [search, search]);
 
     // At most 18 rows match. Count before paging, then load only the page's matchups.
     const data = await withTypeDamage(this._db, rows);
