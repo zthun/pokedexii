@@ -22,7 +22,8 @@ describe("ZDatabasePokedexii", () => {
   ])("should populate %s", async (table) => {
     // Arrange.
     const target = await createTestTarget();
-    const sql = `SELECT * FROM pokedex_${table}`;
+    const query = `SELECT * FROM pokedex_${table}`;
+    const sql = await target.sql(query);
 
     // Act.
     const actual = await target.query(sql);
