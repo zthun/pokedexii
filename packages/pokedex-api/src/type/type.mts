@@ -1,9 +1,9 @@
-import type { IZDatabaseRelational, ZDatabaseRow } from "@zthun/dalmart-db";
+import type { IZDatabaseRelational } from "@zthun/dalmart-db";
 import type { IZType, ZType } from "@zthun/pokedex";
 import { ZTypeBuilder } from "@zthun/pokedex";
-import type { IZPokedexDbType } from "@zthun/pokedex-db";
 
 import { ZPokedexCollection } from "../database/pokedex-database.mjs";
+import { pokedex, queryPokedex } from "../database/pokedex-query.mjs";
 import type { IPokeApiResource } from "../resource/resource.mjs";
 import { ZPokeApiResource } from "../resource/resource.mjs";
 
@@ -122,7 +122,7 @@ export class ZPokeApiTypeBuilder {
 /** Load both directions together, including opponents outside the requested page. */
 export async function withTypeDamage(
   db: IZDatabaseRelational,
-  rows: IZPokedexDbType[],
+  rows: Pick<IZType, "id" | "slug">[],
 ): Promise<IZType[]> {
   if (!rows.length) {
     return [];
@@ -130,30 +130,25 @@ export async function withTypeDamage(
 
   const types = new Map<ZType, IZType>();
 
-  for (const row of rows) {
-    const { id } = row;
-    const slug = row.slug as ZType;
-
+  for (const { id, slug } of rows) {
     types.set(slug, new ZTypeBuilder().id(id).name(slug).build());
   }
 
-  const query = `
-     WITH selected AS (SELECT value FROM json_each(?))
-     SELECT 
-        a.slug AS attacker_slug, 
-        d.slug AS defender_slug, 
-        m.damage_factor AS damage_factor
-     FROM pokedex_type_damages m
-        JOIN pokedex_types a ON a.id = m.attacker_id
-        JOIN pokedex_types d ON d.id = m.defender_id
-     WHERE m.damage_factor <> 100
-        AND (
-          m.attacker_id IN selected OR 
-          m.defender_id IN selected
-        )`;
-  const sql = await db.sql(query);
-  const params = [JSON.stringify(rows.map((row) => row.id))];
-  const damage = await db.query<ZDatabaseRow>(sql, params);
+  const ids = rows.map((row) => row.id);
+  const query = pokedex
+    .selectFrom("pokedex_type_damages as m")
+    .innerJoin("pokedex_types as a", "a.id", "m.attacker_id")
+    .innerJoin("pokedex_types as d", "d.id", "m.defender_id")
+    .select([
+      "a.slug as attacker_slug",
+      "d.slug as defender_slug",
+      "m.damage_factor",
+    ])
+    .where("m.damage_factor", "!=", 100)
+    .where((eb) =>
+      eb.or([eb("m.attacker_id", "in", ids), eb("m.defender_id", "in", ids)]),
+    );
+  const damage = await queryPokedex(db, query);
 
   for (const { attacker_slug, defender_slug, damage_factor } of damage) {
     const from = types.get(attacker_slug);

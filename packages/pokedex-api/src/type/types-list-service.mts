@@ -1,15 +1,20 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { IZDatabaseRelational } from "@zthun/dalmart-db";
-import { firstDefined } from "@zthun/helpful-fn";
 import type { IZDataRequest, IZPage } from "@zthun/helpful-query";
-import { ZPageBuilder, ZSortBuilder } from "@zthun/helpful-query";
+import {
+  ZFilterBinaryBuilder,
+  ZFilterLogicBuilder,
+  ZPageBuilder,
+  ZSortDirection,
+} from "@zthun/helpful-query";
 import type { IZType } from "@zthun/pokedex";
-import { IZPokedexDbType } from "@zthun/pokedex-db";
+import { ZType } from "@zthun/pokedex";
 
 import { ZDatabaseTokenRelational } from "../database/pokedex-database.mjs";
+import { pokedex, queryPokedex } from "../database/pokedex-query.mjs";
 import type { IZResourceListService } from "../resource/resource-service.mjs";
-import { ZSerializeSortSql } from "./serialize-sort-sql.mjs";
 import { withTypeDamage } from "./type.mjs";
+import { typeFilter } from "./types-filter.mjs";
 
 /** Lists standard battle types, excluding Unknown, Shadow, and Stellar. */
 @Injectable()
@@ -19,33 +24,70 @@ export class ZTypesListService implements IZResourceListService<IZType> {
     private readonly _db: IZDatabaseRelational,
   ) {}
 
-  public async list(request: IZDataRequest): Promise<IZPage<IZType>> {
-    const search = firstDefined("", request.search);
-    // Only a limited number of types exists, so 1000 is more than enough
-    // for decades of future games.
-    const page = Math.max(1, firstDefined(1, request?.page));
-    const size = firstDefined(1000, request.size);
+  public async list({
+    search,
+    page = 1,
+    size = Infinity,
+    filter,
+    sort,
+  }: IZDataRequest): Promise<IZPage<IZType>> {
+    if (search) {
+      const matches = new ZFilterLogicBuilder()
+        .or()
+        .clause(
+          new ZFilterBinaryBuilder()
+            .subject("id")
+            .equal()
+            .value(search)
+            .build(),
+        )
+        .clause(
+          new ZFilterBinaryBuilder()
+            .subject("slug")
+            .like()
+            .value(search)
+            .build(),
+        );
 
-    const trailing = new ZSortBuilder().ascending("id").build();
-    const allowlist = ["id", "slug"];
-    const serializeSort = new ZSerializeSortSql({ allowlist, trailing });
-    const order = serializeSort.serialize(request?.sort);
+      if (filter) {
+        matches.clause(filter);
+      }
 
-    const select = "SELECT id, slug";
-    const from = "FROM pokedex_types";
-    const limit = `LIMIT ${size}`;
-    const offset = `OFFSET ${(page - 1) * size}`;
-    const where = `WHERE slug NOT IN ('unknown', 'shadow', 'stellar') AND (id = ? OR instr(slug, ?) > 0)`;
+      filter = matches.build();
+    }
 
-    type T = IZPokedexDbType;
-    let query = `${select} ${from} ${where} ${order} ${limit} ${offset}`;
-    let sql = await this._db.sql(query);
-    const rows = await this._db.query<T>(sql, [search, search]);
-    query = `SELECT count(id) as count ${from} ${where}`;
-    sql = await this._db.sql(query);
-    const [aggregate] = await this._db.query(sql, [search, search]);
+    let filtered = pokedex
+      .selectFrom("pokedex_types")
+      .where("slug", "not in", [ZType.Unknown, ZType.Shadow, ZType.Stellar]);
+
+    if (filter) {
+      filtered = filtered.where((eb) => typeFilter(eb, filter));
+    }
+
+    let query = filtered.select(["id", "slug"]);
+
+    if (Number.isFinite(size)) {
+      query = query.limit(size).offset((page - 1) * size);
+    }
+
+    for (const { subject, direction } of sort ?? []) {
+      const column = subject?.toLowerCase();
+      if (column === "id" || column === "slug") {
+        const order = direction === ZSortDirection.Descending ? "desc" : "asc";
+        query = query.orderBy(column, order);
+      }
+    }
+
+    query = query.orderBy("id");
+
+    const rows = await queryPokedex(this._db, query);
 
     // At most 18 rows match. Count before paging, then load only the page's matchups.
+    const [aggregate] = await queryPokedex(
+      this._db,
+      filtered.select((eb) => eb.fn.count<number>("id").as("count")),
+    );
+
     const data = await withTypeDamage(this._db, rows);
 
     return new ZPageBuilder<IZType>().data(data).count(aggregate.count).build();

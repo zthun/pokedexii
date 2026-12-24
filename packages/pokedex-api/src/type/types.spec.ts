@@ -74,6 +74,90 @@ describe("ZTypeApi", () => {
       ]);
     });
 
+    it("should fall back to ID order for unsupported sort columns", async () => {
+      // Arrange.
+      const target = request(app.getHttpServer());
+
+      // Act.
+      const actual = await target.get("/types?sort=desc(name)&size=2");
+
+      // Assert.
+      expect(actual.body.data).toMatchObject([{ id: 1 }, { id: 2 }]);
+    });
+
+    it("should accept mixed-case sort columns", async () => {
+      // Arrange.
+      const target = request(app.getHttpServer());
+
+      // Act.
+      const actual = await target.get("/types?sort=desc(Id)&size=2");
+
+      // Assert.
+      expect(actual.body.data).toMatchObject([{ id: 18 }, { id: 17 }]);
+    });
+
+    it("should count nested filter matches before paging", async () => {
+      // Arrange.
+      const target = request(app.getHttpServer());
+      const filter = 'and(gt(id, 9), or(in(id, 1, 10), eq(slug, "water")))';
+
+      // Act.
+      const actual = await target
+        .get("/types")
+        .query({ filter, page: 2, size: 1 });
+
+      // Assert.
+      expect(actual.body).toMatchObject({
+        count: 2,
+        data: [{ slug: "water" }],
+      });
+    });
+
+    it("should include standard types matching either search or filter", async () => {
+      // Arrange.
+      const target = request(app.getHttpServer());
+      const filter = 'in(slug, "fire", "stellar")';
+
+      // Act.
+      const actual = await target
+        .get("/types")
+        .query({ search: "wat", filter });
+
+      // Assert.
+      expect(actual.body).toMatchObject({
+        count: 2,
+        data: [{ slug: "fire" }, { slug: "water" }],
+      });
+    });
+
+    // cspell:words gteq lteq
+    it.each([
+      'and(sw(slug, "fi"), ew(slug, "re"))',
+      "and(is-not-null(id), neq(slug, null), gteq(id, 10), lteq(id, 11), not-in(id, 11))",
+    ])("should match only Fire for %s", async (filter) => {
+      // Arrange.
+      const target = request(app.getHttpServer());
+
+      // Act.
+      const actual = await target.get("/types").query({ filter });
+
+      // Assert.
+      expect(actual.body).toMatchObject({ count: 1, data: [{ slug: "fire" }] });
+    });
+
+    it("should reject unknown filter columns", async () => {
+      // Arrange.
+      const target = request(app.getHttpServer());
+
+      // Act.
+      const actual = await target
+        .get("/types")
+        .query({ filter: 'eq(name, "fire")' });
+
+      // Assert.
+      expect(actual.status).toBe(ZHttpCodeClient.BadRequest);
+    });
+
     it.each(["11", "water", "wat"])(
       "should find Water by %s with all matchups",
       async (search) => {
