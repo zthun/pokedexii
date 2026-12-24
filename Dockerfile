@@ -31,6 +31,7 @@ RUN --mount=type=secret,id=GIT_CREDENTIALS,dst=/root/.git-credentials npx lerna 
     git push && \
     git push --tags
 RUN --mount=type=secret,id=NPM_ID_TOKEN,env=NPM_ID_TOKEN,required=true \
+    --mount=type=secret,id=GH_TOKEN,env=GH_TOKEN,required=true \
     CIRCLECI=true npx lerna publish from-package --yes
 
 FROM node:lts-alpine AS pokedex-web-install
