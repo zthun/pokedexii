@@ -4344,6 +4344,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@zthun/janitor-cli@npm:^21.4.3":
+  version: 21.4.3
+  resolution: "@zthun/janitor-cli@npm:21.4.3"
+  dependencies:
+    commander: "npm:^15.1.0"
+    lodash-es: "npm:^4.18.1"
+    ms: "npm:^2.1.3"
+  bin:
+    janitor: dist/main.js
+  checksum: 10/b1514123d4403d08cc8edc76ac45150ef0b547dbfbbc04e8b9e84adb0696288362ca69c1c282ee51d0ad2ca85a4e7bc285effe5b5ebdf6aa4d650f944b05ddea
+  languageName: node
+  linkType: hard
+
 "@zthun/janitor-eslint-config@npm:^21.4.2":
   version: 21.4.2
   resolution: "@zthun/janitor-eslint-config@npm:21.4.2"
@@ -4450,6 +4463,7 @@ __metadata:
     "@zthun/dalmart-mongo": "npm:^1.7.9"
     "@zthun/helpful-fn": "npm:^11.3.4"
     "@zthun/helpful-query": "npm:^11.3.4"
+    "@zthun/janitor-cli": "npm:^21.4.3"
     "@zthun/janitor-ts-config": "npm:^21.3.3"
     "@zthun/janitor-vite": "npm:^21.4.2"
     "@zthun/lumberjacky-log": "npm:^4.0.17"
@@ -4488,6 +4502,7 @@ __metadata:
     "@zthun/helpful-fn": "npm:^11.3.4"
     "@zthun/helpful-query": "npm:^11.3.4"
     "@zthun/helpful-react": "npm:^11.3.4"
+    "@zthun/janitor-cli": "npm:^21.4.3"
     "@zthun/janitor-ts-config": "npm:^21.3.3"
     "@zthun/janitor-vite": "npm:^21.4.2"
     "@zthun/pokedex": "npm:^2.3.0"
@@ -5268,6 +5283,13 @@ __metadata:
   dependencies:
     delayed-stream: "npm:~1.0.0"
   checksum: 10/2e969e637d05d09fa50b02d74c83a1186f6914aae89e6653b62595cc75a221464f884f55f231b8f4df7a49537fba60bdc0427acd2bf324c09a1dbb84837e36e4
+  languageName: node
+  linkType: hard
+
+"commander@npm:^15.1.0":
+  version: 15.1.0
+  resolution: "commander@npm:15.1.0"
+  checksum: 10/31eb448f2ccccf9c193d33c201fd44d2f5311db3d53c8831f650a7df94fa97bf252c7ac6d9ba4a44fce0ac1b667bc09c58311dbc24a2e98384befe2e6b3ecadf
   languageName: node
   linkType: hard
 
