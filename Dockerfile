@@ -33,14 +33,3 @@ RUN --mount=type=secret,id=GIT_CREDENTIALS,dst=/root/.git-credentials npx lerna 
 RUN --mount=type=secret,id=NPM_ID_TOKEN,env=NPM_ID_TOKEN,required=true \
     --mount=type=secret,id=GH_TOKEN,env=GH_TOKEN,required=true \
     CIRCLECI=true npx lerna publish from-package --yes
-
-FROM node:lts-alpine AS pokedex-web-install
-RUN npm install -g @zthun/pokedex-web
-
-FROM nginx:stable-alpine AS pokedex-web
-COPY --from=pokedex-web-install /usr/local/lib/node_modules/@zthun/pokedex-web/dist/. /usr/share/nginx/html/
-
-FROM node:lts-bullseye-slim AS pokedex-api
-RUN npm install -g @zthun/pokedex-api
-EXPOSE 3000
-CMD ["pokedex-api"]
