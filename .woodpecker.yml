@@ -65,5 +65,5 @@ steps:
       - npm install --global corepack
       - corepack enable
       - yarn install
-      - yarn workspace @zthun/pokedex-web sync
       - yarn workspace @zthun/pokedex-api sync
+      - yarn workspace @zthun/pokedex-web sync
