@@ -4468,7 +4468,7 @@ __metadata:
     "@zthun/janitor-vite": "npm:^21.4.2"
     "@zthun/lumberjacky-log": "npm:^4.0.17"
     "@zthun/lumberjacky-nest": "npm:^4.0.17"
-    "@zthun/pokedex": "npm:^2.3.0"
+    "@zthun/pokedex": "npm:^2.3.2"
     "@zthun/webigail-http": "npm:^5.2.4"
     "@zthun/webigail-nest": "npm:^5.2.4"
     "@zthun/webigail-url": "npm:^5.2.4"
@@ -4505,7 +4505,7 @@ __metadata:
     "@zthun/janitor-cli": "npm:^21.4.3"
     "@zthun/janitor-ts-config": "npm:^21.3.3"
     "@zthun/janitor-vite": "npm:^21.4.2"
-    "@zthun/pokedex": "npm:^2.3.0"
+    "@zthun/pokedex": "npm:^2.3.2"
     "@zthun/webigail-http": "npm:^5.2.4"
     "@zthun/webigail-url": "npm:^5.2.4"
     history: "npm:^5.3.0"
@@ -4519,7 +4519,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@zthun/pokedex@npm:^2.3.0, @zthun/pokedex@workspace:packages/pokedex":
+"@zthun/pokedex@npm:^2.3.2, @zthun/pokedex@workspace:packages/pokedex":
   version: 0.0.0-use.local
   resolution: "@zthun/pokedex@workspace:packages/pokedex"
   dependencies:
